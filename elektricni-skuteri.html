@@ -2,329 +2,596 @@
 <html lang="bs">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Servis električnih skutera i romobila Sarajevo – SMARTFIX SERVIS</title>
 <meta name="description" content="Popravljamo električne skutere (romobile) – baterije, kontrolere, motore, kočnice, gume i elektroniku.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://smartfixservis.com/elektricni-skuteri.html">
 <link rel="icon" href="assets/img/smartfix-servis-logo-servisa.png">
+<style>[hidden]{display:none!important}body{margin:0}img{max-width:100%}</style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&amp;family=DM+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Fredoka:wght@500;600;700&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap">
 <style>
-body{margin:0;font-family:'DM Sans',system-ui,sans-serif;color:#1B2230;background:#FFFFFF}
-a{color:#B84A08}a:hover{color:#8F3905}
-.sf-blink{position:relative;overflow:hidden;animation:sfPulse 1.6s ease-in-out infinite}
-.sf-blink::after{content:'';position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,0.65),transparent);animation:sfShine 2.4s ease-in-out infinite}
-@keyframes sfPulse{0%,100%{box-shadow:0 0 0 0 rgba(255,153,14,0.75);transform:scale(1)}50%{box-shadow:0 0 0 10px rgba(255,153,14,0);transform:scale(1.04)}}
-@keyframes sfShine{0%{left:-60%}60%,100%{left:130%}}
-.sf-glow{animation:sfGlow 2.6s ease-in-out infinite}
-@keyframes sfGlow{0%,100%{box-shadow:0 0 0 0 rgba(255,117,31,0),0 0 0 rgba(255,117,31,0)}50%{box-shadow:0 0 0 3px rgba(255,117,31,0.55),0 0 28px rgba(255,117,31,0.45)}}
-.sf-ticker{display:flex;width:max-content;animation:sfTicker 60s linear infinite}
-@keyframes sfTicker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-.sf-root>*{flex-shrink:0}
-@media (prefers-reduced-motion: reduce){.sf-blink,.sf-blink::after,.sf-glow,.sf-ticker{animation:none}}
+/* Layout: postojeći SmartFix brend — svijetla podloga, 4 boje uređaja, zaobljeni obojeni blokovi; hero blok mijenja boju po uređaju dok se skrola */
+:root{
+  color-scheme: light;
+  --bg:#F6F5F1;
+  --surface:#FFFFFF;
+  --surface-2:#EFEDE7;
+  --line:#E3E0D8;
+  --fg:#18202F;
+  --muted:#5C6475;
+  --blue:#0F86BC;
+  --green:#5E8F12;
+  --orange:#F26B12;
+  --magenta:#B8186F;
+  --navy:#1F2A44;
+  --dev:#0F86BC;
+  --f-logo:"Bungee","Arial Black",Impact,sans-serif;
+  --f-display:"Fredoka","Nunito","Arial Rounded MT Bold",system-ui,sans-serif;
+  --f-body:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  --gutter-l:max(16px, env(safe-area-inset-left, 0px));
+  --gutter-r:max(16px, env(safe-area-inset-right, 0px));
+  --radius:28px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:auto}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--surface)}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--orange);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1480px;margin-inline:auto;padding-left:var(--gutter-l);padding-right:var(--gutter-r)}
+h1,h2,h3{font-family:var(--f-display);font-weight:600;line-height:1.05;letter-spacing:-.01em;text-wrap:balance;margin:0}
+p{margin:0}
+.eyebrow{font-family:var(--f-body);font-weight:700;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:inherit;opacity:.85;display:flex;align-items:center;gap:.7rem}
+.dots{display:inline-flex;gap:5px}
+.dots i{width:10px;height:10px;border-radius:50%;display:block;box-shadow:0 0 0 2px rgba(255,255,255,.9)}
+.dots i:nth-child(1){background:var(--blue)}.dots i:nth-child(2){background:var(--green)}.dots i:nth-child(3){background:var(--orange)}.dots i:nth-child(4){background:var(--magenta)}
+
+.ticker{background:var(--orange);color:#fff;overflow:hidden;white-space:nowrap;font-weight:700;font-size:.95rem;margin:10px var(--gutter-r) 0 var(--gutter-l);border-radius:999px}
+.ticker-track{display:inline-flex;gap:2.5rem;padding-block:.6rem;will-change:transform}
+.ticker-track span{display:inline-flex;align-items:center;gap:2.5rem}
+.ticker-track b{display:inline-flex;gap:4px}
+.ticker-track b i{width:8px;height:8px;border-radius:50%}
+.ticker-track b i:nth-child(1){background:var(--blue)}.ticker-track b i:nth-child(2){background:#9BD13F}.ticker-track b i:nth-child(3){background:#fff}.ticker-track b i:nth-child(4){background:var(--magenta)}
+
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .3s}
+.nav.scrolled{border-bottom-color:var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:.8rem}
+.logo{display:flex;align-items:center;gap:.8rem;text-decoration:none}
+.logo-dots{display:flex;gap:4px}
+.logo-dots span{width:26px;height:26px;border-radius:50%;display:grid;place-items:center}
+.logo-dots svg{width:14px;height:14px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.logo-word{font-family:var(--f-logo);color:var(--orange);font-size:1.35rem;line-height:1;letter-spacing:.01em;white-space:nowrap}
+.logo-word small{display:block;font-family:"Kalam","Segoe Script",cursive;color:#E2283F;font-size:.95rem;letter-spacing:0;margin-top:2px;padding-bottom:1px;border-bottom:1px solid #8CC63F;text-align:right}
+.nav-links{display:flex;gap:.25rem;list-style:none;margin:0;padding:0}
+.nav-links a{text-decoration:none;font-weight:800;font-size:.78rem;white-space:nowrap;padding:.5rem .75rem;border-radius:999px;color:var(--fg);transition:color .2s,background .2s}
+.nav-links a:hover{color:#fff;background:var(--orange)}
+.nav-right{display:flex;align-items:center;gap:.6rem}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--surface)}
+.lang button{background:none;border:0;color:var(--muted);font:700 .75rem var(--f-body);padding:.35rem .6rem;border-radius:999px;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--fg);color:#fff}
+.btn{--c:var(--orange);display:inline-flex;align-items:center;gap:.6rem;background:var(--c);color:#fff;font:700 1rem var(--f-body);padding:.95rem 1.5rem;border-radius:999px;border:0;text-decoration:none;cursor:pointer;position:relative;white-space:nowrap;box-shadow:0 8px 22px -10px color-mix(in srgb,var(--c) 80%,transparent)}
+.btn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.btn.ghost{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.55);box-shadow:none}
+.btn.viber{--c:#7360F2}
+.btn.sm{padding:.65rem 1.1rem;font-size:.9rem}
+@media (max-width:1100px){.nav-links a{font-size:.72rem;padding:.45rem .5rem}.logo-word{font-size:1.15rem}}
+@media (max-width:820px){.nav-links{display:none}}
+@media (max-width:600px){.nav-right .btn{display:none}.nav .wrap{justify-content:space-between;padding-block:.35rem}.lang{padding:2px}.lang button{padding:.25rem .5rem;font-size:.7rem}.hero-cta{flex-direction:column;align-items:stretch}.hero-cta .btn{justify-content:center;width:100%}}
+@media (max-width:480px){.nav .btn .lbl{display:none}.logo-word{font-size:1.05rem;white-space:nowrap}.logo-word small{display:none}.logo-dots span{width:24px;height:24px}.logo-dots svg{width:13px;height:13px}}
+
+.hero{position:relative;overflow:hidden;isolation:isolate;background:var(--dev);color:#fff;border-radius:40px;transition:background-color .7s cubic-bezier(.6,0,.2,1)}
+.menu-btn{display:none;position:absolute;top:14px;right:14px;z-index:6;width:46px;height:46px;border-radius:50%;border:0;background:#fff;color:var(--fg);cursor:pointer;place-items:center;box-shadow:0 8px 20px -8px rgba(0,0,0,.35)}
+.menu-btn span{display:block;width:20px;height:2.5px;border-radius:2px;background:currentColor;position:relative;transition:transform .3s,background .3s}
+.menu-btn span::before,.menu-btn span::after{content:"";position:absolute;left:0;width:20px;height:2.5px;border-radius:2px;background:currentColor;transition:transform .3s,top .3s}
+.menu-btn span::before{top:-6.5px}.menu-btn span::after{top:6.5px}
+.menu-btn[aria-expanded="true"] span{background:transparent}
+.menu-btn[aria-expanded="true"] span::before{top:0;transform:rotate(45deg)}
+.menu-btn[aria-expanded="true"] span::after{top:0;transform:rotate(-45deg)}
+.menu-panel{position:absolute;top:68px;right:14px;z-index:6;background:#fff;color:var(--fg);border-radius:20px;padding:.5rem;min-width:220px;box-shadow:0 24px 48px -16px rgba(0,0,0,.4);display:flex;flex-direction:column;transform-origin:top right}
+.menu-panel a{text-decoration:none;font-weight:700;padding:.8rem 1rem;border-radius:14px}
+.menu-panel a:hover{background:var(--surface-2)}
+.menu-panel a.menu-call{background:var(--orange);color:#fff;margin-top:.3rem;display:flex;align-items:center;gap:.5rem}
+.menu-panel a.menu-call svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2.2}
+.menu-panel[hidden]{display:none}
+@media (max-width:820px){.menu-btn{display:grid}}
+.hero-shell{padding:8px var(--gutter-r) 0 var(--gutter-l)}
+.hero .hero-inner{padding-left:clamp(20px,4vw,56px);padding-right:clamp(20px,4vw,56px)}
+.hero-inner{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:2rem;align-items:center;padding-block:2.2rem 2.8rem;min-height:580px}
+.hero-glow{position:absolute;inset:-20%;z-index:-1;background:radial-gradient(38% 42% at 70% 50%, rgba(255,255,255,.22), transparent 70%)}
+.hero-grid{position:absolute;inset:0;z-index:-1;background-image:radial-gradient(rgba(255,255,255,.22) 1.5px,transparent 1.6px);background-size:28px 28px;mask-image:radial-gradient(55% 60% at 72% 50%,#000 10%,transparent 75%);-webkit-mask-image:radial-gradient(55% 60% at 72% 50%,#000 10%,transparent 75%)}
+.hero-inner>div:first-child{container-type:inline-size}
+.hero h1 .line>span{white-space:nowrap}
+.hero h1{font-family:"Archivo Black","Arial Black",sans-serif;font-weight:400;letter-spacing:-.01em;font-size:clamp(1.5rem,8cqi,48px);margin-block:.55rem 1.4rem}
+@media (max-width:900px){.hero .eyebrow{margin-top:1rem}}
+.hero h1 .brand{font-family:var(--f-logo);color:#FF7A1A;text-shadow:0 2px 0 rgba(0,0,0,.18);font-size:min(.78em,7vw);white-space:nowrap;font-weight:400;letter-spacing:0}
+.hero h1 .line{display:block;overflow:hidden;padding-bottom:.08em}
+.hero h1 .line>span{display:inline-block}
+.hero-lead{color:rgba(255,255,255,.88);font-size:1.1rem;max-width:34rem}
+.hero-cta{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2rem;align-items:center}
+.stage{position:relative;aspect-ratio:1/1;max-width:100%;width:min(100%,540px);justify-self:center}
+.stage-ring{position:absolute;inset:8%;border-radius:50%;background:rgba(255,255,255,.08);border:2px dashed rgba(255,255,255,.3)}
+.stage-ring.r2{inset:20%;background:rgba(255,255,255,.1);border:0}
+.device{position:absolute;inset:0;display:grid;place-items:center;opacity:0;visibility:hidden}
+.device.is-active{opacity:1;visibility:visible}
+.device svg{width:76%;height:auto;overflow:visible;color:#fff;filter:drop-shadow(0 18px 30px rgba(0,0,0,.25))}
+.device .st{fill:none;stroke:currentColor;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.device .soft{fill:rgba(255,255,255,.16);stroke:none}
+.device .solid{fill:currentColor;stroke:none}
+.device .fault{fill:none;stroke:#FFB13D;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:7 7}
+.readout{position:absolute;left:0;bottom:4%;background:#fff;color:var(--fg);border-radius:20px;padding:.9rem 1.1rem;font-family:var(--f-mono);font-size:.74rem;line-height:1.7;min-width:220px;box-shadow:0 20px 40px -18px rgba(0,0,0,.35)}
+.readout .k{color:var(--muted)}
+.readout .ok{color:var(--dev);font-weight:600;transition:color .6s}
+.readout .name{font-family:var(--f-display);font-weight:600;font-size:1.1rem;color:var(--fg);margin-bottom:.2rem;display:block}
+.dock{position:absolute;right:0;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:.5rem}
+.dock-title{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);margin-bottom:.7rem;white-space:nowrap;font-weight:700;font-size:.9rem;color:#fff;pointer-events:none}
+.dock button{width:52px;height:52px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;display:grid;place-items:center;cursor:pointer;transition:background .3s,color .3s,transform .3s}
+.dock button:hover{background:rgba(255,255,255,.28)}
+.dock button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.dock button[aria-selected="true"]{background:#fff;color:var(--dev);transform:scale(1.08)}
+.hero-progress{position:absolute;left:3rem;right:3rem;bottom:1.4rem;height:4px;border-radius:4px;background:rgba(255,255,255,.2)}
+.hero-progress i{display:block;height:100%;width:100%;border-radius:4px;background:#fff;transform-origin:left;transform:scaleX(0)}
+.scroll-hint{font-weight:700;font-size:.8rem;color:rgba(255,255,255,.75);letter-spacing:.12em;text-transform:uppercase;margin-top:2.2rem;display:flex;align-items:center;gap:.6rem}
+.scroll-hint::before{content:"";width:28px;height:2px;background:currentColor}
+@media (max-width:900px){
+  .hero{border-radius:28px}
+  .hero-inner{grid-template-columns:1fr;padding-block:2rem 3.5rem;min-height:0;gap:1rem}
+  .stage{width:min(100%,400px);order:-1}
+  .dock{top:auto;bottom:-6px;right:50%;transform:translateX(50%);flex-direction:row}
+  .dock button{width:40px;height:40px}
+  .readout{bottom:auto;top:0;min-width:0}
+  .scroll-hint{display:none}
+  .hero-progress{left:1.5rem;right:1.5rem}
+}
+
+section{position:relative}
+.sec{padding-block:clamp(1.5rem,3vw,2.5rem)}
+.sec-head{--hc:var(--blue);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,26rem);gap:.7rem 2rem;align-items:center;margin-bottom:1.5rem;background:var(--hc);color:#fff;border-radius:var(--radius);padding:clamp(1.6rem,4vw,2.8rem)}
+.sec-head h2{font-size:clamp(2rem,4.2vw,3.4rem);margin-top:.5rem}
+.sec-head p{color:rgba(255,255,255,.9);font-size:1.05rem}
+#galerija .sec-head{--hc:var(--magenta)}
+.sec-why .sec-head{--hc:var(--navy)}
+.sec-rev .sec-head{--hc:var(--orange)}
+@media (max-width:800px){.sec-head{grid-template-columns:1fr}}
+
+.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.card{--c:var(--blue);position:relative;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.7rem;overflow:hidden;display:flex;flex-direction:column;gap:.7rem;min-width:0;isolation:isolate;transition:border-color .3s,transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .4s}
+.card::before{content:"";position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .35s;background:radial-gradient(300px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--c) 14%,transparent),transparent 65%)}
+.card:hover{border-color:color-mix(in srgb,var(--c) 45%,var(--line));transform:translateY(-4px);box-shadow:0 24px 40px -24px color-mix(in srgb,var(--c) 60%,transparent)}
+.card:hover::before{opacity:1}
+.card .ico{width:60px;height:60px;border-radius:50%;background:var(--c);display:grid;place-items:center;flex:none}
+.card .ico svg{width:28px;height:28px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.card h3{font-size:1.45rem;margin-top:.6rem}
+.card p{color:var(--muted);font-size:.97rem}
+.card .tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:auto;padding-top:.8rem}
+.card .tags span{font-weight:700;font-size:.78rem;padding:.35rem .7rem;border-radius:999px;background:color-mix(in srgb,var(--c) 12%,transparent);color:var(--c)}
+.card.big{grid-column:span 2;grid-row:span 2;padding:2.3rem}
+.card.big p{max-width:26rem}
+.card.big .ico{width:76px;height:76px}.card.big .ico svg{width:36px;height:36px}
+.card.big h3{font-size:clamp(2rem,3.2vw,2.8rem)}
+.card.cta{grid-column:span 2;background:var(--fg);color:#fff;border:0;--c:var(--orange);justify-content:space-between;flex-direction:row;align-items:center;flex-wrap:wrap}
+.card.cta h3{font-size:1.6rem;margin:0}
+.card.cta p{max-width:22rem;color:rgba(255,255,255,.75)}
+.card .more{margin-top:.2rem;font-weight:700;color:var(--c);font-size:.95rem}
+@media (max-width:1000px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.card.big{grid-row:span 1}}
+@media (max-width:560px){.bento{grid-template-columns:1fr}.card.big,.card.cta{grid-column:span 1}}
+
+.process{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:3rem}
+.process-head{position:sticky;top:7rem;align-self:start;background:var(--green);color:#fff;border-radius:var(--radius);padding:clamp(1.6rem,4vw,2.6rem)}
+.process-head h2{font-size:clamp(2rem,4vw,3.2rem);margin-top:.5rem}
+.process-head p{color:rgba(255,255,255,.9);margin-top:.7rem;max-width:26rem}
+.steps{position:relative;list-style:none;margin:0;padding:0 0 0 5rem;display:flex;flex-direction:column;gap:3.5rem}
+.steps-line{position:absolute;left:31px;top:10px;bottom:10px;width:4px;border-radius:4px;background:var(--line)}
+.steps-line i{position:absolute;inset:0;border-radius:4px;background:linear-gradient(var(--blue),var(--green),var(--orange),var(--magenta));transform-origin:top;transform:scaleY(0)}
+.step{--c:var(--blue);position:relative;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:1.5rem 1.6rem}
+.step-dot{position:absolute;left:-5rem;top:.8rem;width:64px;height:64px;border-radius:50%;background:var(--surface);border:3px solid var(--line);display:grid;place-items:center;transition:background .4s,border-color .4s,box-shadow .4s}
+.step-dot svg{width:26px;height:26px;fill:none;stroke:var(--muted);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:stroke .4s}
+.step.on .step-dot{background:var(--c);border-color:#fff;box-shadow:0 10px 24px -8px var(--c)}
+.step.on .step-dot svg{stroke:#fff}
+.step .num{font-weight:700;font-size:.8rem;color:var(--c);letter-spacing:.12em}
+.step h3{font-size:1.55rem;margin-block:.3rem .5rem}
+.step p{color:var(--muted);max-width:30rem}
+.step .note{margin-top:.9rem;display:inline-flex;gap:.5rem;align-items:center;font-weight:700;color:var(--fg);background:color-mix(in srgb,var(--green) 12%,transparent);padding:.55rem .9rem;border-radius:12px;font-size:.92rem}
+@media (max-width:860px){.process{grid-template-columns:1fr}.process-head{position:static}.steps{padding-left:4.2rem}.step-dot{left:-4.2rem;width:52px;height:52px}.steps-line{left:24px}}
+
+.band{overflow:hidden;padding-block:1.6rem}
+.band-row{display:flex;gap:2.5rem;white-space:nowrap;font-family:var(--f-display);font-weight:700;font-size:clamp(2.6rem,8vw,7rem);line-height:1.08;text-transform:uppercase;will-change:transform}
+.band-row span:nth-child(4n+1){color:var(--blue)}
+.band-row span:nth-child(4n+2){color:var(--green)}
+.band-row span:nth-child(4n+3){color:var(--orange)}
+.band-row span:nth-child(4n+4){color:var(--magenta)}
+.band-row.rev span{color:transparent;-webkit-text-stroke:2px var(--fg);opacity:.35}
+
+.why{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.why-item{--c:var(--blue);background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.6rem;display:flex;flex-direction:column;gap:.6rem}
+.why-item .big{font-family:var(--f-display);font-weight:700;font-size:clamp(2.6rem,4.5vw,3.6rem);color:var(--c);line-height:1;font-variant-numeric:tabular-nums}
+.why-item h3{font-size:1.2rem}
+.why-item p{color:var(--muted);font-size:.95rem}
+@media (max-width:900px){.why{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.why{grid-template-columns:1fr}}
+
+.gallery{display:flex;gap:12px;height:480px}
+.panel{--c:var(--blue);position:relative;flex:1;min-width:0;border-radius:var(--radius);overflow:hidden;cursor:pointer;border:0;padding:0;text-align:left;color:#fff;background:
+  radial-gradient(120% 80% at 30% 20%, rgba(255,255,255,.25), transparent 60%),
+  repeating-linear-gradient(135deg, color-mix(in srgb,var(--c) 88%,#fff) 0 16px, var(--c) 16px 32px);
+  transition:flex .7s cubic-bezier(.7,0,.2,1)}
+.panel.open{flex:4.5}
+.panel .vlabel{position:absolute;left:50%;bottom:1.5rem;transform:translateX(-50%) rotate(180deg);writing-mode:vertical-rl;font-family:var(--f-display);font-weight:600;font-size:1.5rem;white-space:nowrap;transition:opacity .3s}
+.panel .content{position:absolute;left:1.8rem;right:1.8rem;bottom:1.8rem;display:flex;flex-direction:column;gap:.8rem;align-items:flex-start;opacity:0;transform:translateY(16px);transition:opacity .4s .2s,transform .4s .2s}
+.panel.open .content{opacity:1;transform:none}
+.panel.open .vlabel{opacity:0}
+.panel .content h3{font-size:clamp(1.8rem,3.2vw,2.8rem)}
+.panel .play{position:absolute;top:1.6rem;right:1.6rem;width:62px;height:62px;border-radius:50%;background:#fff;display:grid;place-items:center;opacity:0;transition:opacity .3s .2s}
+.panel.open .play{opacity:1}
+.panel .play svg{width:22px;height:22px;fill:var(--c);margin-left:3px}
+.pill{font-weight:700;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;background:rgba(0,0,0,.25);padding:.4rem .8rem;border-radius:999px}
+@media (max-width:760px){
+  .gallery{flex-direction:column;height:auto}
+  .panel{flex:none;height:84px;transition:height .6s cubic-bezier(.7,0,.2,1)}
+  .panel.open{height:340px}
+  .panel .vlabel{writing-mode:horizontal-tb;transform:none;left:1.4rem;bottom:auto;top:50%;translate:0 -50%;font-size:1.2rem}
+}
+
+.reviews{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.review{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.8rem;display:flex;flex-direction:column;gap:1rem}
+.review .stars{color:var(--orange);letter-spacing:3px;font-size:1.1rem}
+.review blockquote{margin:0;font-size:1.05rem;line-height:1.55}
+.review footer{margin-top:auto;display:flex;align-items:center;gap:.7rem;color:var(--muted);font-size:.9rem}
+.review footer i{width:38px;height:38px;border-radius:50%;background:var(--c,var(--blue));display:grid;place-items:center;font-style:normal;color:#fff;font-weight:700}
+.demo-flag{display:inline-block;margin-bottom:1.5rem;font-weight:700;font-size:.78rem;letter-spacing:.06em;color:#9A3F05;border:2px dashed var(--orange);border-radius:10px;padding:.4rem .75rem}
+@media (max-width:900px){.reviews{grid-template-columns:1fr}}
+
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px}
+.contact-info{background:var(--blue);color:#fff;border-radius:var(--radius);padding:clamp(1.6rem,4vw,3rem);display:flex;flex-direction:column;gap:1.6rem;position:relative;overflow:hidden}
+.contact-info h2{font-size:clamp(2rem,4vw,3.2rem)}
+.phone{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+.phone strong{font-family:var(--f-display);font-weight:700;font-size:clamp(1.5rem,3vw,2.1rem);user-select:all}
+.copy{background:#fff;color:var(--fg);border:0;border-radius:999px;font:700 .78rem var(--f-body);padding:.45rem .85rem;cursor:pointer}
+.info-list{display:grid;gap:.9rem;margin:0;padding:0;list-style:none}
+.info-list li{display:flex;gap:.8rem;align-items:flex-start;font-weight:700}
+.info-list svg{width:22px;height:22px;flex:none;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;margin-top:2px}
+.contact-info .btns{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:auto}
+.contact-info .btn{--c:var(--fg)}
+.contact-info .btn.viber{--c:#7360F2}
+.placeholder-note{font-size:.78rem;opacity:.85}
+form{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(1.6rem,4vw,2.6rem);display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+form h3{grid-column:1/-1;font-size:1.7rem}
+.field{display:flex;flex-direction:column;gap:.4rem;min-width:0}
+.field.full{grid-column:1/-1}
+label{font-size:.85rem;font-weight:700;color:var(--muted)}
+input,select,textarea{font:inherit;color:var(--fg);background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:.85rem 1rem;width:100%;transition:border-color .2s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--orange)}
+textarea{min-height:120px;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem}
+.chips label{cursor:pointer}
+.chips input{position:absolute;opacity:0;width:1px;height:1px}
+.chips span{display:inline-block;padding:.5rem .9rem;border-radius:999px;border:2px solid var(--line);color:var(--fg);font-weight:700;font-size:.88rem;transition:background .2s,border-color .2s,color .2s}
+.chips input:checked+span{background:var(--orange);color:#fff;border-color:var(--orange)}
+.chips input:focus-visible+span{outline:2px solid var(--orange);outline-offset:2px}
+form .btn{justify-self:start}
+.form-msg{grid-column:1/-1;font-size:.92rem;color:var(--green);font-weight:700}
+@media (max-width:900px){.contact{grid-template-columns:1fr}}
+@media (max-width:520px){form{grid-template-columns:1fr}}
+
+.foot{background:var(--fg);color:rgba(255,255,255,.7);padding-block:2.5rem;font-size:.9rem;margin-top:2rem}
+.foot .wrap{display:flex;flex-wrap:wrap;gap:1.5rem;justify-content:space-between;align-items:center}
+.foot nav{display:flex;flex-wrap:wrap;gap:1.2rem}
+.foot nav a{text-decoration:none}
+.foot nav a:hover{color:#fff}
+
+
+.logo img{display:block;height:30px;width:auto}
+.logo img.word{height:22px}
+@media (max-width:480px){.logo{gap:.5rem}.logo img{height:20px}.logo img.word{height:14px}}
+.foot .logo img{height:26px}.foot .logo img.word{height:19px}
+.socials{display:flex;gap:.5rem}
+.socials a{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:#fff;text-decoration:none;transition:transform .25s}
+.socials a:hover{transform:translateY(-3px)}
+.socials svg{width:20px;height:20px}
+.info-list a{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.photos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:16px}
+.photos figure{margin:0;border-radius:var(--radius);overflow:hidden;background:var(--surface-2);aspect-ratio:4/3;border:1px solid var(--line)}
+.photos img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.photos figure:hover img{transform:scale(1.05)}
+@media (max-width:900px){.photos{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.card .more{margin-top:auto;padding-top:.4rem}
+.card,.card.big{padding:1.35rem 1.4rem}
+.card{transition:border-color .3s,translate .4s cubic-bezier(.2,.8,.2,1),box-shadow .4s}
+.card:hover{transform:none;translate:0 -4px}
+.card.big{grid-column:auto;grid-row:auto;align-self:stretch}
+.card.big p{max-width:none}
+.card.big .ico{width:60px;height:60px}.card.big .ico svg{width:28px;height:28px}
+.card.big h3{font-size:1.45rem}
+.card.cta{grid-column:auto;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:1rem}
+.card.cta h3{font-size:1.45rem;margin-top:.6rem}
+@media (max-width:1000px){.card.big,.card.cta{grid-column:auto}}
+@media (max-width:560px){.card.big,.card.cta{grid-column:span 1}}
+.panel{display:block}
+.panel .content{top:1.4rem;left:1.4rem;right:1.4rem;bottom:1.4rem;justify-content:flex-start;align-items:stretch;gap:.7rem}
+.panel .vtop{display:flex;align-items:center;justify-content:space-between;gap:.6rem}
+.panel .vtop h3{font-size:clamp(1.4rem,2.4vw,2rem)}
+.panel .vbox{position:relative;flex:1;min-height:0;border-radius:18px;overflow:hidden;background:rgba(0,0,0,.35)}
+.panel video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;background:transparent}
+.panel .vnav{display:flex;align-items:center;gap:.6rem}
+.panel .vnav button{width:42px;height:42px;flex:none;border-radius:50%;border:0;background:#fff;color:var(--c);cursor:pointer;display:grid;place-items:center}
+.panel .vnav button svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.panel .vnav .prev svg{transform:rotate(180deg)}
+.panel .vtitle{flex:1;min-width:0;font-weight:700;font-size:.95rem;line-height:1.3}
+.panel:not(.open) .content{pointer-events:none}
+@media (max-width:760px){.panel.open{flex:none;height:520px}}
+
+/* Sve osim hero sekcije: DM Sans */
+h2,h3,.why-item .big,.panel .vlabel,.phone strong{font-family:var(--f-body);font-weight:700;letter-spacing:-.015em}
+.sec-head h2,.process-head h2,.contact-info h2{font-size:clamp(1.75rem,3.2vw,30px)}
+.sec-head{align-items:end}
+.nav-links a{font-size:16px;font-weight:700}
+@media (max-width:1200px){.nav-links a{font-size:14px;padding:.45rem .55rem}}
+.nav .wrap{gap:1.5rem}.nav-links{margin-left:auto}
+@media (max-width:999px){.nav-links{display:none}.menu-btn{display:grid}}
+.sec-head p{padding-bottom:.15rem}
+.mqs{display:flex;flex-direction:column;gap:16px;margin-bottom:16px;margin-inline:calc(-1 * var(--gutter-l));overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.mq{overflow:hidden}
+.mq-track{display:flex;gap:16px;width:max-content;animation:mqMove 55s linear infinite}
+.mq.rev .mq-track{animation-direction:reverse}
+.mq:hover .mq-track{animation-play-state:paused}
+@keyframes mqMove{from{transform:translateX(0)}to{transform:translateX(calc(-50% - 8px))}}
+.mq .review{width:360px;min-height:205px;flex:none;margin:0;padding:1.4rem 1.5rem;gap:.9rem;display:flex;flex-direction:column}
+.mq .review blockquote{font-size:1.02rem;flex:1}
+.mq .review footer{flex-wrap:wrap;color:var(--fg);font-weight:700;font-size:.92rem}
+.mq .review footer .rname{flex:1;min-width:0}
+@media (max-width:600px){.mq .review{width:290px}.mq-track{animation-duration:45s}}
+@media (prefers-reduced-motion: reduce){.mq{overflow-x:auto}.mq-track{animation:none}.mq .review[aria-hidden]{display:none}}
+.reviews.rv{display:block;columns:3 300px;column-gap:16px;margin-bottom:16px}
+.reviews.rv .review{break-inside:avoid;margin-bottom:16px;padding:1.4rem 1.5rem;gap:.9rem}
+.reviews.rv blockquote{font-size:1.02rem}
+.reviews.rv footer{flex-wrap:wrap;color:var(--fg);font-weight:700;font-size:.92rem}
+.reviews.rv footer .rname{flex:1;min-width:0}
+.rsrc{display:inline-flex;align-items:center;gap:.35rem;font-weight:700;font-size:.78rem;padding:.3rem .6rem;border-radius:999px;white-space:nowrap}
+.rsrc.g{background:#FFF4D6;color:#5C4500}.rsrc.g .gstars{color:#F4B400;letter-spacing:1px}
+.rsrc.f{background:#E7F0FE;color:#1559C7}.rsrc.f svg{width:13px;height:13px}
+.revlinks{display:grid;grid-template-columns:1fr;gap:16px}
+.revcard.leave{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto auto;column-gap:1.4rem;row-gap:.2rem;align-items:center}
+.revcard.leave .revlogo{grid-row:1/3}
+.revcard.leave h3{grid-column:2}
+.revcard.leave p{grid-column:2}
+.revcard.leave .btn{grid-column:3;grid-row:1/3;margin:0!important;align-self:center!important}
+@media (max-width:700px){.revcard.leave{display:flex}.revcard.leave .btn{margin-top:.4rem!important}}
+.revcard.leave{background:var(--orange);border-color:var(--orange);color:#fff;font:inherit;text-align:left;cursor:pointer;width:100%}
+.revcard.leave p{color:rgba(255,255,255,.9)}
+
+.revcard{--c:var(--blue);background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.6rem 1.7rem;display:flex;flex-direction:column;gap:.6rem;text-decoration:none;color:var(--fg);transition:border-color .3s,translate .4s cubic-bezier(.2,.8,.2,1),box-shadow .4s}
+.revcard:hover{translate:0 -4px;border-color:color-mix(in srgb,var(--c) 45%,var(--line));box-shadow:0 24px 40px -24px color-mix(in srgb,var(--c) 60%,transparent)}
+.revlogo{width:56px;height:56px;border-radius:50%;background:#fff;border:1px solid var(--line);display:grid;place-items:center}
+.revlogo svg{width:28px;height:28px}
+.revcard .stars{color:var(--orange);letter-spacing:3px;font-size:1.1rem;margin-top:.4rem}
+.revcard p{color:var(--muted)}
+.revcard .more{font-weight:700;color:var(--c);margin-top:auto;padding-top:.4rem}
+@media (max-width:700px){.revlinks{grid-template-columns:1fr}}
+.rate{border:0;padding:2.4rem 2rem 1.8rem;width:min(560px,calc(100vw - 32px));border-radius:28px;background:#18202F;color:#fff;text-align:center;box-shadow:0 40px 80px -30px rgba(0,0,0,.6);overflow:hidden}
+.rate::backdrop{background:rgba(10,14,22,.6);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.rate[open]{animation:rateIn .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes rateIn{from{opacity:0;transform:translateY(24px) scale(.96)}}
+.rate-x{position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.1);color:#fff;font-size:1.5rem;line-height:1;cursor:pointer}
+.rate-x:hover{background:rgba(255,255,255,.2)}
+.rate-logo{height:30px;width:auto;margin:0 auto .9rem;display:block}
+.rate-eye{color:#FFC21A;font-weight:700;font-size:.8rem;letter-spacing:.18em;text-transform:uppercase}
+.rate h2{font-family:var(--f-body);font-weight:700;font-size:clamp(1.7rem,5vw,2.3rem);margin-top:.5rem}
+.rate-line{display:flex;justify-content:center;margin:.9rem 0 1.1rem}
+.rate-line i{width:110px;height:1px;background:linear-gradient(90deg,transparent,#FFC21A,transparent);position:relative}
+.rate-line i::after{content:"";position:absolute;left:50%;top:50%;width:8px;height:8px;border:1px solid #FFC21A;transform:translate(-50%,-50%) rotate(45deg);background:#18202F}
+.rate p{color:rgba(255,255,255,.82);font-size:1.02rem;max-width:30rem;margin:0 auto}
+.rate-stars{display:flex;justify-content:center;gap:.5rem;margin:1.6rem 0 .8rem}
+.rate-stars a{display:block;width:56px;height:56px;border:0;background:none;padding:4px;cursor:pointer;border-radius:12px;transition:transform .2s}
+.rate-stars a svg{width:100%;height:100%;fill:rgba(255,194,26,.28);transition:fill .2s,filter .2s}
+.rate-stars a.on svg{fill:#FFC21A;filter:drop-shadow(0 0 10px rgba(255,194,26,.55))}
+.rate-stars a:hover{transform:scale(1.12)}
+.rate-hint{color:rgba(255,255,255,.55);font-weight:600;font-size:.92rem;min-height:1.4em}
+.rate-brand{margin-top:1.4rem;color:rgba(255,255,255,.45);font-weight:700;font-size:.78rem;letter-spacing:.18em}
+@media (max-width:480px){.rate{padding:2rem 1.1rem 1.4rem}.rate-stars a{display:block;width:46px;height:46px}}
+.contact{align-items:start}
+.kontakt{display:flex;flex-direction:column;gap:14px}
+.kontakt .k-eye{color:var(--blue)}
+#recenzije{padding-bottom:1rem}
+@media (min-width:901px){.contact{align-items:stretch}#form{margin-top:calc(min(max(1.75rem,3.2vw),2.1875rem) * 1.05 + 14px);align-content:start}}
+.kontakt h2{margin:0;font-size:clamp(1.75rem,3.2vw,30px)}
+.kcard strong.kmail{font-size:1.02rem;overflow-wrap:normal}
+.kgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.kcard{background:var(--surface);border-radius:22px;padding:.95rem 1.2rem;display:flex;flex-direction:column;gap:.25rem;min-width:0}
+.kcard .klbl{font-size:.85rem;font-weight:600;color:var(--muted)}
+.kcard strong{font-size:1.12rem;font-weight:700;overflow-wrap:anywhere}
+.kcard strong a{text-decoration:none}
+.kcard strong a:hover{color:var(--orange)}
+.kcard .ksub{font-size:.9rem;color:var(--muted)}
+.kcard .kacts{font-size:.9rem;color:var(--muted)}
+.kcard .kacts a{color:var(--orange);font-weight:700;text-decoration:none}
+.kmap{position:relative;display:block;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:#E8EAED;aspect-ratio:16/10}
+.kmap img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.kmap:hover img{transform:scale(1.03)}
+.kpin{position:absolute;left:1.2rem;bottom:1.2rem;background:#fff;border-radius:16px;padding:.8rem 1.1rem;display:flex;flex-direction:column;gap:.15rem;box-shadow:0 14px 30px -14px rgba(0,0,0,.35);text-decoration:none;color:var(--fg)}
+.kpin strong{font-size:1rem}
+.kpin span{font-size:.88rem;font-weight:700;color:var(--blue)}
+@media (max-width:520px){.kgrid{grid-template-columns:1fr}}
+.kband{position:relative;margin-top:clamp(2rem,4vw,3.5rem);padding-block:clamp(2.5rem,5vw,4.5rem);background:linear-gradient(90deg,var(--fg) 0 44%,#E9E7E1 44% 100%)}
+.kwrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.6fr);gap:clamp(1.5rem,4vw,3.5rem);align-items:center}
+.kside{color:#fff}
+.kside h2{font-size:clamp(1.75rem,3.2vw,30px)}
+.kbar{display:block;width:44px;height:4px;border-radius:4px;background:var(--orange);margin:1rem 0 1.1rem}
+.klead{color:rgba(255,255,255,.75);margin-bottom:1.4rem;max-width:28rem}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.kf{display:flex;flex-direction:column;gap:10px;background:none;border:0;padding:0}
+.kf-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kf input,.kf select,.kf textarea{background:#fff;border:2px solid transparent;border-radius:12px;padding:.85rem 1rem;font:inherit;font-size:16px;color:var(--fg);width:100%}
+.kf select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 18px) 52%,calc(100% - 13px) 52%;background-size:5px 5px;background-repeat:no-repeat;padding-right:2.2rem}
+.kf input:focus,.kf select:focus,.kf textarea:focus{outline:none;border-color:var(--orange)}
+.kf textarea{min-height:120px;resize:vertical}
+.kf .btn{align-self:flex-start;margin-top:.4rem}
+.kf .form-msg{color:#9BD13F}
+.kcard2{background:#fff;border-radius:var(--radius);box-shadow:0 30px 60px -30px rgba(24,32,47,.45);display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);overflow:hidden;min-height:460px}
+.kdet{padding:clamp(1.4rem,3vw,2.2rem);display:flex;flex-direction:column;gap:1.3rem}
+.kblk h3{font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;color:var(--fg);margin-bottom:.35rem}
+.kblk p{color:var(--muted);line-height:1.6}
+.kblk p b{color:var(--fg);font-weight:700}
+.kblk a{color:var(--fg);font-weight:700;text-decoration:none}
+.kblk a:hover{color:var(--orange)}
+.kviber{display:inline-flex!important;align-items:center;gap:.5rem;margin-top:.55rem;background:#7360F2;color:#fff!important;padding:.45rem .9rem .45rem .5rem;border-radius:999px;font-size:.9rem;transition:translate .25s}
+.kviber:hover{translate:0 -2px}
+.kviber svg{width:26px;height:26px;background:rgba(255,255,255,.18);border-radius:50%;padding:4px}
+.kmap2{position:relative;display:block;background:#E8EAED;min-height:300px}
+.kmap2 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 72%}
+.kmap2 .kpin{position:absolute;left:1rem;top:1rem;bottom:auto;background:#fff;border-radius:12px;padding:.6rem .9rem;display:flex;flex-direction:column;box-shadow:0 10px 24px -12px rgba(0,0,0,.35);color:var(--fg)}
+.kmap2 .kpin strong{font-size:.92rem}.kmap2 .kpin span{font-size:.82rem;font-weight:700;color:var(--blue)}
+@media (max-width:1000px){.kband{background:linear-gradient(180deg,var(--fg) 0 58%,#E9E7E1 58% 100%)}.kwrap{grid-template-columns:1fr}}
+@media (max-width:640px){.kcard2{grid-template-columns:1fr}.kmap2{min-height:260px}.kf-row{grid-template-columns:1fr}.kband{background:linear-gradient(180deg,var(--fg) 0 62%,#E9E7E1 62% 100%)}}
+@media (max-width:900px){
+  .hero-inner{gap:0}
+  .hero-inner>div:first-child{display:contents}
+  .hero .eyebrow{order:1}
+  .hero h1{order:2;font-size:clamp(1.5rem,calc((100vw - 72px) * .08),48px)}
+  .hero-lead{order:3}
+  .stage{order:4!important;margin-top:1.6rem;margin-bottom:2.6rem}
+  .dock{bottom:-34px}
+  .hero-cta{margin-top:1.2rem}
+  .hero-cta{order:5}
+  .scroll-hint{order:6}
+}
+@media (max-width:600px){
+  .hero h1{font-size:28px}
+  .hero h1 .line>span{white-space:normal}
+  .sec-head h2,.process-head h2,.contact-info h2,.kside h2,.kontakt h2,.scta h2{font-size:25px}
+  .card h3,.card.big h3,.card.cta h3{font-size:23px}
+}
+.reveal{will-change:transform}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
 </style>
 <style>
-html{overflow-x:hidden}
-body{overflow-x:hidden}
-.sf-desk>.sf-root{margin:0}
-@media (max-width:1023.98px){.sf-desk{display:none}}
-@media (min-width:1024px){.sf-mob{display:none}}
+.ticker-track{animation:sfTick 28s linear infinite}
+@keyframes sfTick{to{transform:translateX(-50%)}}
+.crumbs{display:flex;gap:.5rem;flex-wrap:wrap;font-size:.9rem;color:var(--muted);padding-block:1.2rem .8rem}
+.crumbs a{text-decoration:none;color:var(--muted)}.crumbs a:hover{color:var(--orange)}
+.crumbs b{color:var(--fg)}
+.shero{--c:var(--blue);background:var(--c);color:#fff;border-radius:40px;padding:clamp(1.8rem,5vw,3.6rem);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2rem;align-items:center;position:relative;overflow:hidden;isolation:isolate}
+.shero::after{content:"";position:absolute;inset:0;z-index:-1;background-image:radial-gradient(rgba(255,255,255,.2) 1.5px,transparent 1.6px);background-size:28px 28px;mask-image:radial-gradient(50% 70% at 85% 50%,#000 10%,transparent 75%);-webkit-mask-image:radial-gradient(50% 70% at 85% 50%,#000 10%,transparent 75%)}
+.shero h1{font-family:var(--f-body);font-weight:700;letter-spacing:-.015em;font-size:clamp(2.2rem,5vw,4rem);margin-block:.6rem 1rem}
+.shero p{color:rgba(255,255,255,.9);font-size:1.1rem;max-width:40rem}
+.shero .hero-cta{margin-top:1.6rem}
+.shero .big-ico{width:clamp(120px,16vw,200px);aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.14);border:2px dashed rgba(255,255,255,.35);display:grid;place-items:center}
+.shero .big-ico span{width:62%;aspect-ratio:1;border-radius:50%;background:#fff;display:grid;place-items:center}
+.shero .big-ico svg{width:50%;height:50%;fill:none;stroke:var(--c);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:700px){.shero{grid-template-columns:1fr;border-radius:28px}.shero .big-ico{order:-1}}
+.fixlist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.fixlist li{--c:var(--blue);background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:1.05rem 1.2rem;display:flex;gap:.9rem;align-items:center;font-weight:600;line-height:1.4;transition:transform .3s,border-color .3s,box-shadow .3s}
+.fixlist li:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--c) 45%,var(--line));box-shadow:0 18px 30px -22px var(--c)}
+.fixlist li i{flex:none;width:32px;height:32px;border-radius:50%;background:var(--c);display:grid;place-items:center}
+.fixlist li i svg{width:16px;height:16px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:760px){.fixlist{grid-template-columns:1fr}}
+.note-line{margin-top:1.2rem;color:var(--muted)}
+.note-line strong{color:var(--fg)}
+.note-line a{color:var(--orange);font-weight:700}
+.scta{background:var(--fg);color:#fff;border-radius:var(--radius);padding:clamp(1.6rem,4vw,2.6rem);display:flex;justify-content:space-between;align-items:center;gap:1.5rem;flex-wrap:wrap}
+.scta h2{font-size:clamp(1.6rem,3vw,30px)}
+.scta p{color:rgba(255,255,255,.75);max-width:34rem;margin-top:.4rem}
+.scta .hero-cta{margin:0;align-items:center;justify-content:center}
+@media (max-width:900px){.scta{flex-direction:column;text-align:center;justify-content:center}.scta p{margin-inline:auto}.scta .hero-cta{width:100%}}
+@media (max-width:600px){.scta .hero-cta .btn{justify-content:center;width:100%}}
+.backs{display:flex;gap:1.5rem;flex-wrap:wrap;font-weight:700;margin-top:1.6rem}
+.backs a{text-decoration:none}.backs a:hover{color:var(--orange)}
+.reveal{animation:sfUp .8s cubic-bezier(.2,.8,.2,1) both}
+@keyframes sfUp{from{opacity:0;transform:translateY(24px)}}
+@media (prefers-reduced-motion: reduce){.ticker-track,.reveal{animation:none}}
+@media (max-width:600px){.shero h1{font-size:28px}.scta h2{font-size:25px}}
 </style>
 </head>
 <body>
-<div class="sf-desk"><div class="sf-root" style="width: 1440px; display: flex; flex-direction: column; background: #FFFFFF; font-family: 'DM Sans', system-ui, sans-serif; color: #1B2230; overflow: hidden">
-<!-- Traka koja klizi: besplatno preuzimanje -->
-<div style="height: 52px; flex-shrink: 0; margin: 12px 20px 0; border-radius: 999px; background: #FF751F; color: #FFFFFF; font-size: 16px; font-weight: 700; letter-spacing: 0.02em; overflow: hidden; display: flex; align-items: center">
-<div class="sf-ticker"><div style="display: flex"><span style="display: inline-flex; align-items: center; white-space: nowrap">Besplatno preuzimanje i vraćanje uređaja u Sarajevu!<span style="display: inline-flex; gap: 5px; margin: 0 28px"><span style="width: 9px; height: 9px; border-radius: 50%; background: #08A9D9"></span><span style="width: 9px; height: 9px; border-radius: 50%; background: #96C314"></span><span style="width: 9px; height: 9px; border-radius: 50%; background: #FFFFFF"></span><span style="width: 9px; height: 9px; border-radius: 50%; background: #BE1578"></span></span></span><span style="display: inline-flex; align-items: center; white-space: nowrap">Besplatno preuzimanje i vraćanje uređaja u Sarajevu!<span style="display: inline-flex; gap: 5px; margin: 0 28px"><span style="width: 9px; height: 9px; border-radius: 50%; background: #08A9D9"></span><span style="width: 9px; height: 9px; border-radius: 50%; background: #96C314"></span><span style="width: 9px; height: 9px; border-radius: 50%; background: #FFFFFF"></span><span style="width: 9px; height: 9px; border-radius: 50%; background: #BE1578"></span></span></span><span style="display: inline-flex; align-items: center; white-space: nowrap">Besplatno preuzimanje i vraćanje uređaja u Sarajevu!<span style="display: inline-flex; gap: 5px; margin: 0 28px"><span style="width: 9px; height: 9px; border-radius: 50%; background: #08A9D9"></span><span style="width: 9px; height: 9px; border-radius: 50%; background: #96C314"></span><span style="width: 9px; height: 9px; border-radius: 50%; background: #FFFFFF"></span><span style="width: 9px; height: 9px; border-radius: 50%; background: #BE1578"></span></span></span><span style="display: inline-flex; align-items: center; white-space: nowrap">Besplatno preuzimanje i vraćanje uređaja u Sarajevu!<span style="display: inline-flex; gap: 5px; margin: 0 28px"><span style="width: 9px; height: 9px; border-radius: 50%; background: #08A9D9"></span><span style="width: 9px; height: 9px; border-radius: 50%; background: #96C314"></span><span style="width: 9px; height: 9px; border-radius: 50%; background: #FFFFFF"></span><span style="width: 9px; height: 9px; border-radius: 50%; background: #BE1578"></span></span></span><span style="display: inline-flex; align-items: center; white-space: nowrap">Besplatno preuzimanje i vraćanje uređaja u Sarajevu!<span style="display: inline-flex; gap: 5px; margin: 0 28px"><span style="width: 9px; height: 9px; border-radius: 50%; background: #08A9D9"></span><span style="width: 9px; height: 9px; border-radius: 50%; background: #96C314"></span><span style="width: 9px; height: 9px; border-radius: 50%; background: #FFFFFF"></span><span style="width: 9px; height: 9px; border-radius: 50%; background: #BE1578"></span></span></span><span style="display: inline-flex; align-items: center; white-space: nowrap">Besplatno preuzimanje i vraćanje uređaja u Sarajevu!<span style="display: inline-flex; gap: 5px; margin: 0 28px"><span style="width: 9px; height: 9px; border-radius: 50%; background: #08A9D9"></span><span style="width: 9px; height: 9px; border-radius: 50%; background: #96C314"></span><span style="width: 9px; height: 9px; border-radius: 50%; background: #FFFFFF"></span><span style="width: 9px; height: 9px; border-radius: 50%; background: #BE1578"></span></span></span><span style="display: inline-flex; align-items: center; white-space: nowrap">Besplatno preuzimanje i vraćanje uređaja u Sarajevu!<span style="display: inline-flex; gap: 5px; margin: 0 28px"><span style="width: 9px; height: 9px; border-radius: 50%; background: #08A9D9"></span><span style="width: 9px; height: 9px; border-radius: 50%; background: #96C314"></span><span style="width: 9px; height: 9px; border-radius: 50%; background: #FFFFFF"></span><span style="width: 9px; height: 9px; border-radius: 50%; background: #BE1578"></span></span></span><span style="display: inline-flex; align-items: center; white-space: nowrap">Besplatno preuzimanje i vraćanje uređaja u Sarajevu!<span style="display: inline-flex; gap: 5px; margin: 0 28px"><span style="width: 9px; height: 9px; border-radius: 50%; background: #08A9D9"></span><span style="width: 9px; height: 9px; border-radius: 50%; background: #96C314"></span><span style="width: 9px; height: 9px; border-radius: 50%; background: #FFFFFF"></span><span style="width: 9px; height: 9px; border-radius: 50%; background: #BE1578"></span></span></span></div><div style="display: flex"><span style="display: inline-flex; align-items: center; white-space: nowrap">Besplatno preuzimanje i vraćanje uređaja u Sarajevu!<span style="display: inline-flex; gap: 5px; margin: 0 28px"><span style="width: 9px; height: 9px; border-radius: 50%; background: #08A9D9"></span><span style="width: 9px; height: 9px; border-radius: 50%; background: #96C314"></span><span style="width: 9px; height: 9px; border-radius: 50%; background: #FFFFFF"></span><span style="width: 9px; height: 9px; border-radius: 50%; background: #BE1578"></span></span></span><span style="display: inline-flex; align-items: center; white-space: nowrap">Besplatno preuzimanje i vraćanje uređaja u Sarajevu!<span style="display: inline-flex; gap: 5px; margin: 0 28px"><span style="width: 9px; height: 9px; border-radius: 50%; background: #08A9D9"></span><span style="width: 9px; height: 9px; border-radius: 50%; background: #96C314"></span><span style="width: 9px; height: 9px; border-radius: 50%; background: #FFFFFF"></span><span style="width: 9px; height: 9px; border-radius: 50%; background: #BE1578"></span></span></span><span style="display: inline-flex; align-items: center; white-space: nowrap">Besplatno preuzimanje i vraćanje uređaja u Sarajevu!<span style="display: inline-flex; gap: 5px; margin: 0 28px"><span style="width: 9px; height: 9px; border-radius: 50%; background: #08A9D9"></span><span style="width: 9px; height: 9px; border-radius: 50%; background: #96C314"></span><span style="width: 9px; height: 9px; border-radius: 50%; background: #FFFFFF"></span><span style="width: 9px; height: 9px; border-radius: 50%; background: #BE1578"></span></span></span><span style="display: inline-flex; align-items: center; white-space: nowrap">Besplatno preuzimanje i vraćanje uređaja u Sarajevu!<span style="display: inline-flex; gap: 5px; margin: 0 28px"><span style="width: 9px; height: 9px; border-radius: 50%; background: #08A9D9"></span><span style="width: 9px; height: 9px; border-radius: 50%; background: #96C314"></span><span style="width: 9px; height: 9px; border-radius: 50%; background: #FFFFFF"></span><span style="width: 9px; height: 9px; border-radius: 50%; background: #BE1578"></span></span></span><span style="display: inline-flex; align-items: center; white-space: nowrap">Besplatno preuzimanje i vraćanje uređaja u Sarajevu!<span style="display: inline-flex; gap: 5px; margin: 0 28px"><span style="width: 9px; height: 9px; border-radius: 50%; background: #08A9D9"></span><span style="width: 9px; height: 9px; border-radius: 50%; background: #96C314"></span><span style="width: 9px; height: 9px; border-radius: 50%; background: #FFFFFF"></span><span style="width: 9px; height: 9px; border-radius: 50%; background: #BE1578"></span></span></span><span style="display: inline-flex; align-items: center; white-space: nowrap">Besplatno preuzimanje i vraćanje uređaja u Sarajevu!<span style="display: inline-flex; gap: 5px; margin: 0 28px"><span style="width: 9px; height: 9px; border-radius: 50%; background: #08A9D9"></span><span style="width: 9px; height: 9px; border-radius: 50%; background: #96C314"></span><span style="width: 9px; height: 9px; border-radius: 50%; background: #FFFFFF"></span><span style="width: 9px; height: 9px; border-radius: 50%; background: #BE1578"></span></span></span><span style="display: inline-flex; align-items: center; white-space: nowrap">Besplatno preuzimanje i vraćanje uređaja u Sarajevu!<span style="display: inline-flex; gap: 5px; margin: 0 28px"><span style="width: 9px; height: 9px; border-radius: 50%; background: #08A9D9"></span><span style="width: 9px; height: 9px; border-radius: 50%; background: #96C314"></span><span style="width: 9px; height: 9px; border-radius: 50%; background: #FFFFFF"></span><span style="width: 9px; height: 9px; border-radius: 50%; background: #BE1578"></span></span></span><span style="display: inline-flex; align-items: center; white-space: nowrap">Besplatno preuzimanje i vraćanje uređaja u Sarajevu!<span style="display: inline-flex; gap: 5px; margin: 0 28px"><span style="width: 9px; height: 9px; border-radius: 50%; background: #08A9D9"></span><span style="width: 9px; height: 9px; border-radius: 50%; background: #96C314"></span><span style="width: 9px; height: 9px; border-radius: 50%; background: #FFFFFF"></span><span style="width: 9px; height: 9px; border-radius: 50%; background: #BE1578"></span></span></span></div></div>
-</div>
-<!-- Gornja bijela traka: logo, meni, kontakt -->
-<div style="height: 80px; box-sizing: border-box; padding: 0 20px; background: #FFFFFF; display: flex; justify-content: space-between; align-items: center; position: relative; width: 1440px">
-<a href="index.html" aria-label="SMARTFIX SERVIS – početna" style="display: flex; align-items: center; gap: 12px; text-decoration: none">
-<img src="assets/img/smartfix-servis-logo-servisa.png" alt="SMARTFIX SERVIS – logo servisa" width="138" height="34" loading="lazy" decoding="async" style="height: 34px; width: auto; display: block">
-<img src="assets/img/smartfix-servis.png" alt="SMARTFIX SERVIS" width="303" height="28" loading="lazy" decoding="async" style="height: 28px; width: auto; display: block">
-</a>
-<div style="display: flex; gap: 4px; align-items: center; font-size: 14px; font-weight: 600; margin-right: -14px">
-<a href="index.html#pocetna" style="text-decoration: none; padding: 12px 14px; border-radius: 999px; color: #1B2230">Početna</a>
-<a href="index.html#usluge" style="text-decoration: none; padding: 12px 14px; border-radius: 999px; color: #1B2230">Usluge</a>
-<a href="index.html#galerija" style="text-decoration: none; padding: 12px 14px; border-radius: 999px; color: #1B2230">Galerija radova</a>
-<a href="index.html#kako-radimo" style="text-decoration: none; padding: 12px 14px; border-radius: 999px; color: #1B2230">Kako radimo?</a>
-<a href="index.html#kontakt" style="text-decoration: none; padding: 12px 14px; border-radius: 999px; color: #1B2230">Kontakt</a>
-</div>
-</div>
-
-<!-- Sadržaj podstranice -->
-<main style="background: #F7F7F4; padding: 32px 20px 64px; display: flex; flex-direction: column; gap: 40px">
-<nav aria-label="Putanja" style="display: flex; gap: 10px; align-items: center; font-size: 14px; color: #4A5261">
-<a href="index.html" style="color: #4A5261; text-decoration: none">Početna</a><span aria-hidden="true">/</span><a href="index.html#usluge" style="color: #4A5261; text-decoration: none">Usluge</a><span aria-hidden="true">/</span><span style="color: #1B2230; font-weight: 700">Električni skuteri</span>
-</nav>
-
-<div style="background: #8E1457; color: #FFFFFF; border-radius: 28px; padding: 48px 56px; display: flex; justify-content: space-between; align-items: center; gap: 48px">
-<div style="display: flex; flex-direction: column; gap: 16px; max-width: 760px">
-<span style="font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: rgba(255,255,255,0.8)">Usluge · SMARTFIX SERVIS</span>
-<h1 style="margin: 0; font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 44px; line-height: 1.1">Servis električnih skutera</h1>
-<p style="margin: 0; font-size: 18px; line-height: 1.55; color: rgba(255,255,255,0.92)">Popravljamo električne skutere (romobile) – baterije, kontrolere, motore, kočnice, gume i elektroniku.</p>
-<a href="index.html#usluge" style="background: #B84A08; color: #FFFFFF; font-weight: 700; font-size: 16px; text-decoration: none; padding: 12px 22px; border-radius: 999px; align-self: flex-start; margin-top: 4px">← Sve usluge</a>
-</div>
-<div style="flex-shrink: 0; width: 160px; height: 160px; border-radius: 50%; background: #FFFFFF; display: flex; align-items: center; justify-content: center">
-<img src="assets/img/ikona-elektricnog-skutera.png" alt="Ikona električnog skutera" width="96" height="96" decoding="async" style="width: 96px; height: 96px; display: block">
-</div>
-</div>
-
-<section style="display: flex; flex-direction: column; gap: 24px">
-<h2 style="margin: 0; font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 35px; line-height: 1.1">Šta popravljamo?</h2>
-<ul style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px">
-<li style="background: #FFFFFF; border: 1px solid #ECEEF2; border-radius: 18px; padding: 20px 22px; display: flex; gap: 16px; align-items: center"><span style="flex-shrink: 0; width: 32px; height: 32px; border-radius: 50%; background: #8E1457; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span style="font-size: 17px; font-weight: 500; line-height: 1.4">Popravak i reparacija baterija</span></li>
-<li style="background: #FFFFFF; border: 1px solid #ECEEF2; border-radius: 18px; padding: 20px 22px; display: flex; gap: 16px; align-items: center"><span style="flex-shrink: 0; width: 32px; height: 32px; border-radius: 50%; background: #8E1457; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span style="font-size: 17px; font-weight: 500; line-height: 1.4">Zamjena kontrolera</span></li>
-<li style="background: #FFFFFF; border: 1px solid #ECEEF2; border-radius: 18px; padding: 20px 22px; display: flex; gap: 16px; align-items: center"><span style="flex-shrink: 0; width: 32px; height: 32px; border-radius: 50%; background: #8E1457; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span style="font-size: 17px; font-weight: 500; line-height: 1.4">Popravak motora i reparacija instalacije motora</span></li>
-<li style="background: #FFFFFF; border: 1px solid #ECEEF2; border-radius: 18px; padding: 20px 22px; display: flex; gap: 16px; align-items: center"><span style="flex-shrink: 0; width: 32px; height: 32px; border-radius: 50%; background: #8E1457; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span style="font-size: 17px; font-weight: 500; line-height: 1.4">Zamjena kočnica (zamjena diskova i disk pločica)</span></li>
-<li style="background: #FFFFFF; border: 1px solid #ECEEF2; border-radius: 18px; padding: 20px 22px; display: flex; gap: 16px; align-items: center"><span style="flex-shrink: 0; width: 32px; height: 32px; border-radius: 50%; background: #8E1457; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span style="font-size: 17px; font-weight: 500; line-height: 1.4">Zamjena gasa</span></li>
-<li style="background: #FFFFFF; border: 1px solid #ECEEF2; border-radius: 18px; padding: 20px 22px; display: flex; gap: 16px; align-items: center"><span style="flex-shrink: 0; width: 32px; height: 32px; border-radius: 50%; background: #8E1457; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span style="font-size: 17px; font-weight: 500; line-height: 1.4">Zamjena guma</span></li>
-<li style="background: #FFFFFF; border: 1px solid #ECEEF2; border-radius: 18px; padding: 20px 22px; display: flex; gap: 16px; align-items: center"><span style="flex-shrink: 0; width: 32px; height: 32px; border-radius: 50%; background: #8E1457; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span style="font-size: 17px; font-weight: 500; line-height: 1.4">Reparacija amortizera</span></li>
-<li style="background: #FFFFFF; border: 1px solid #ECEEF2; border-radius: 18px; padding: 20px 22px; display: flex; gap: 16px; align-items: center"><span style="flex-shrink: 0; width: 32px; height: 32px; border-radius: 50%; background: #8E1457; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span style="font-size: 17px; font-weight: 500; line-height: 1.4">Zamjena slomljenih ramova</span></li>
-<li style="background: #FFFFFF; border: 1px solid #ECEEF2; border-radius: 18px; padding: 20px 22px; display: flex; gap: 16px; align-items: center"><span style="flex-shrink: 0; width: 32px; height: 32px; border-radius: 50%; background: #8E1457; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span style="font-size: 17px; font-weight: 500; line-height: 1.4">Popravak elektronike</span></li>
-<li style="background: #FFFFFF; border: 1px solid #ECEEF2; border-radius: 18px; padding: 20px 22px; display: flex; gap: 16px; align-items: center"><span style="flex-shrink: 0; width: 32px; height: 32px; border-radius: 50%; background: #8E1457; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span style="font-size: 17px; font-weight: 500; line-height: 1.4">Zamjena sajli</span></li>
-<li style="background: #FFFFFF; border: 1px solid #ECEEF2; border-radius: 18px; padding: 20px 22px; display: flex; gap: 16px; align-items: center"><span style="flex-shrink: 0; width: 32px; height: 32px; border-radius: 50%; background: #8E1457; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span style="font-size: 17px; font-weight: 500; line-height: 1.4">Zamjena displeja na skuteru</span></li>
-<li style="background: #FFFFFF; border: 1px solid #ECEEF2; border-radius: 18px; padding: 20px 22px; display: flex; gap: 16px; align-items: center"><span style="flex-shrink: 0; width: 32px; height: 32px; border-radius: 50%; background: #8E1457; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span style="font-size: 17px; font-weight: 500; line-height: 1.4">Zamjena HALL senzora</span></li>
-<li style="background: #FFFFFF; border: 1px solid #ECEEF2; border-radius: 18px; padding: 20px 22px; display: flex; gap: 16px; align-items: center"><span style="flex-shrink: 0; width: 32px; height: 32px; border-radius: 50%; background: #8E1457; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span style="font-size: 17px; font-weight: 500; line-height: 1.4">Urezivanje navoja</span></li>
-<li style="background: #FFFFFF; border: 1px solid #ECEEF2; border-radius: 18px; padding: 20px 22px; display: flex; gap: 16px; align-items: center"><span style="flex-shrink: 0; width: 32px; height: 32px; border-radius: 50%; background: #8E1457; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span style="font-size: 17px; font-weight: 500; line-height: 1.4">Zamjena ležajeva</span></li>
-<li style="background: #FFFFFF; border: 1px solid #ECEEF2; border-radius: 18px; padding: 20px 22px; display: flex; gap: 16px; align-items: center"><span style="flex-shrink: 0; width: 32px; height: 32px; border-radius: 50%; background: #8E1457; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span style="font-size: 17px; font-weight: 500; line-height: 1.4">Zamjena guvernala (upravljača)</span></li>
-<li style="background: #FFFFFF; border: 1px solid #ECEEF2; border-radius: 18px; padding: 20px 22px; display: flex; gap: 16px; align-items: center"><span style="flex-shrink: 0; width: 32px; height: 32px; border-radius: 50%; background: #8E1457; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span style="font-size: 17px; font-weight: 500; line-height: 1.4">Zamjena preklopnog mehanizma</span></li>
-<li style="background: #FFFFFF; border: 1px solid #ECEEF2; border-radius: 18px; padding: 20px 22px; display: flex; gap: 16px; align-items: center"><span style="flex-shrink: 0; width: 32px; height: 32px; border-radius: 50%; background: #8E1457; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span style="font-size: 17px; font-weight: 500; line-height: 1.4">Reparacija i ozračivanje kočnica</span></li>
-<li style="background: #FFFFFF; border: 1px solid #ECEEF2; border-radius: 18px; padding: 20px 22px; display: flex; gap: 16px; align-items: center"><span style="flex-shrink: 0; width: 32px; height: 32px; border-radius: 50%; background: #8E1457; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span style="font-size: 17px; font-weight: 500; line-height: 1.4">Zamjena BMS-a na baterijama</span></li>
-<li style="background: #FFFFFF; border: 1px solid #ECEEF2; border-radius: 18px; padding: 20px 22px; display: flex; gap: 16px; align-items: center"><span style="flex-shrink: 0; width: 32px; height: 32px; border-radius: 50%; background: #8E1457; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span style="font-size: 17px; font-weight: 500; line-height: 1.4">Zamjena prednjeg i zadnjeg svjetla</span></li>
-</ul>
-<p style="margin: 0; font-size: 16px; line-height: 1.5; color: #4A5261">Ne vidite svoj kvar na listi? Nazovite nas na <a href="tel:+38762506782" style="color: #B84A08; font-weight: 700">062/506-782</a> da provjerimo možemo li pomoći.</p>
-</section>
-
-<div style="background: #1B2230; color: #FFFFFF; border-radius: 28px; padding: 40px 48px; display: flex; justify-content: space-between; align-items: center; gap: 40px">
-<div style="display: flex; flex-direction: column; gap: 10px; max-width: 640px">
-<h2 style="margin: 0; font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 28px; line-height: 1.2">Cijena i rok popravke</h2>
-<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #C9CED8">Nazovite nas ili pošaljite upit. Navedite tačan model uređaja i opišite kvar. Na području Sarajeva nudimo besplatno preuzimanje uređaja na servis.</p>
-</div>
-<div style="display: flex; gap: 20px; align-items: center; flex-shrink: 0">
-<a href="tel:+38762506782" style="background: #FF751F; color: #FFFFFF; text-decoration: none; font-weight: 700; font-size: 18px; padding: 16px 28px; border-radius: 999px">Pozovite nas</a>
-<a href="index.html#kontakt" style="color: #FFFFFF; font-weight: 700; font-size: 18px">Pošaljite upit</a>
-</div>
-</div>
-
-<div style="display: flex; gap: 28px; align-items: center; font-size: 16px; font-weight: 700">
-<a href="index.html#galerija" style="color: #B84A08">Pogledajte videe naših popravki →</a>
-</div>
+<!-- ============ SVG sprite (ikone) ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></symbol>
+  <symbol id="i-laptop" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></symbol>
+  <symbol id="i-pc" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="12" rx="1.5"/><path d="M8 21h8M12 15v6"/></symbol>
+  <symbol id="i-scooter" viewBox="0 0 24 24"><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M7.5 18h9M14 18 11 4h-3"/></symbol>
+  <symbol id="i-pad" viewBox="0 0 24 24"><path d="M6 11h4M8 9v4M15 12h.01M18 10h.01"/><path d="M17.3 5H6.7a4 4 0 0 0-4 3.6L2 15a2.5 2.5 0 0 0 4.5 1.7L8 15h8l1.5 1.7A2.5 2.5 0 0 0 22 15l-.7-6.4A4 4 0 0 0 17.3 5z"/></symbol>
+  <symbol id="i-tablet" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M11 18h2"/></symbol>
+  <symbol id="i-battery" viewBox="0 0 24 24"><rect x="2" y="7" width="17" height="10" rx="2"/><path d="M22 11v2M11 9l-2 3h3l-2 3"/></symbol>
+  <symbol id="i-call" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24"><path d="M1 4h14v12H1zM15 9h4l3 3v4h-7"/><circle cx="5.5" cy="18.5" r="2"/><circle cx="18.5" cy="18.5" r="2"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.5 8.5 0 0 1-3.8-.9L3 21l1.9-5.2A8.4 8.4 0 0 1 12 3a8.4 8.4 0 0 1 9 8.5z"/></symbol>
+</svg>
+<div class="ticker" aria-label="Besplatno preuzimanje i vraćanje uređaja u Sarajevu"><div class="ticker-track" aria-hidden="true"><span><em style="font-style:normal">Besplatno preuzimanje i vraćanje uređaja u Sarajevu!</em><b><i></i><i></i><i></i><i></i></b></span><span><em style="font-style:normal">Besplatno preuzimanje i vraćanje uređaja u Sarajevu!</em><b><i></i><i></i><i></i><i></i></b></span><span><em style="font-style:normal">Besplatno preuzimanje i vraćanje uređaja u Sarajevu!</em><b><i></i><i></i><i></i><i></i></b></span><span><em style="font-style:normal">Besplatno preuzimanje i vraćanje uređaja u Sarajevu!</em><b><i></i><i></i><i></i><i></i></b></span></div></div>
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="SMARTFIX SERVIS – početna"><img src="assets/img/smartfix-servis-logo-servisa.png" alt="SMARTFIX SERVIS – logo servisa" width="138" height="34">
+      <img class="word" src="assets/img/smartfix-servis.png" alt="SMARTFIX SERVIS" width="303" height="28"></a>
+    <ul class="nav-links">
+      <li><a href="index.html#usluge">Usluge</a></li>
+      <li><a href="index.html#kako">Kako radimo?</a></li>
+      <li><a href="index.html#galerija">Galerija radova</a></li>
+      <li><a href="index.html#recenzije">Recenzije</a></li>
+      <li><a href="index.html#kontakt">Kontakt</a></li>
+    </ul>
+  </div>
+</header>
+<main class="wrap">
+  <nav class="crumbs" aria-label="Putanja"><a href="index.html">Početna</a><span aria-hidden="true">/</span><a href="index.html#usluge">Usluge</a><span aria-hidden="true">/</span><b>Električni skuteri</b></nav>
+  <section class="shero reveal" style="--c:#B8186F">
+    <div>
+      <div class="eyebrow"><span class="dots"><i></i><i></i><i></i><i></i></span><span>Usluge · SMARTFIX SERVIS</span></div>
+      <h1>Servis električnih skutera</h1>
+      <p>Popravljamo električne skutere (romobile) – baterije, kontrolere, motore, kočnice, gume i elektroniku.</p>
+    </div>
+    <div class="big-ico" aria-hidden="true"><span><svg><use href="#i-scooter"/></svg></span></div>
+  </section>
+  <section class="sec">
+    <div class="sec-head" style="--hc:#B8186F">
+      <div><h2>Šta popravljamo?</h2></div>
+    </div>
+    <ul class="fixlist">
+      <li class="reveal" style="--c:#B8186F;animation-delay:0ms"><i><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>Popravak i reparacija baterija</span></li>
+      <li class="reveal" style="--c:#B8186F;animation-delay:40ms"><i><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>Zamjena kontrolera</span></li>
+      <li class="reveal" style="--c:#B8186F;animation-delay:80ms"><i><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>Popravak motora i reparacija instalacije motora</span></li>
+      <li class="reveal" style="--c:#B8186F;animation-delay:120ms"><i><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>Zamjena kočnica (zamjena diskova i disk pločica)</span></li>
+      <li class="reveal" style="--c:#B8186F;animation-delay:160ms"><i><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>Zamjena gasa</span></li>
+      <li class="reveal" style="--c:#B8186F;animation-delay:200ms"><i><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>Zamjena guma</span></li>
+      <li class="reveal" style="--c:#B8186F;animation-delay:240ms"><i><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>Reparacija amortizera</span></li>
+      <li class="reveal" style="--c:#B8186F;animation-delay:280ms"><i><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>Zamjena slomljenih ramova</span></li>
+      <li class="reveal" style="--c:#B8186F;animation-delay:320ms"><i><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>Popravak elektronike</span></li>
+      <li class="reveal" style="--c:#B8186F;animation-delay:360ms"><i><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>Zamjena sajli</span></li>
+      <li class="reveal" style="--c:#B8186F;animation-delay:400ms"><i><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>Zamjena displeja na skuteru</span></li>
+      <li class="reveal" style="--c:#B8186F;animation-delay:440ms"><i><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>Zamjena HALL senzora</span></li>
+      <li class="reveal" style="--c:#B8186F;animation-delay:480ms"><i><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>Urezivanje navoja</span></li>
+      <li class="reveal" style="--c:#B8186F;animation-delay:480ms"><i><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>Zamjena ležajeva</span></li>
+      <li class="reveal" style="--c:#B8186F;animation-delay:480ms"><i><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>Zamjena guvernala (upravljača)</span></li>
+      <li class="reveal" style="--c:#B8186F;animation-delay:480ms"><i><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>Zamjena preklopnog mehanizma</span></li>
+      <li class="reveal" style="--c:#B8186F;animation-delay:480ms"><i><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>Reparacija i ozračivanje kočnica</span></li>
+      <li class="reveal" style="--c:#B8186F;animation-delay:480ms"><i><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>Zamjena BMS-a na baterijama</span></li>
+      <li class="reveal" style="--c:#B8186F;animation-delay:480ms"><i><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>Zamjena prednjeg i zadnjeg svjetla</span></li>
+    </ul>
+    <p class="note-line">Ne vidite svoj kvar na listi? Nazovite nas na <a href="tel:+38762506782">062/506-782</a> da provjerimo možemo li pomoći.</p>
+  </section>
+  <section class="scta">
+    <div><h2>Cijena i rok popravke</h2><p>Nazovite nas ili pošaljite upit. Navedite tačan model uređaja i opišite kvar. Na području Sarajeva nudimo besplatno preuzimanje uređaja na servis.</p></div>
+    <div class="hero-cta"><a class="btn" href="tel:+38762506782"><svg><use href="#i-call"/></svg>Pozovite nas</a><a class="btn viber" href="viber://chat?number=%2B38762506782"><svg><use href="#i-chat"/></svg>Viber</a></div>
+  </section>
+  <div class="backs"><a href="index.html#usluge">← Sve usluge</a><a href="index.html#galerija" style="color:var(--orange)">Pogledajte videe naših popravki →</a></div>
 </main>
-
-<div style="flex-grow: 1; background: #1B2230; color: #C9CED8; padding: 64px 20px 40px; display: flex; flex-direction: column; gap: 48px">
-<div style="display: grid; grid-template-columns: 1fr auto auto; column-gap: 160px; row-gap: 48px; align-items: start">
-<div style="display: flex; flex-direction: column; gap: 14px">
-<div style="display: flex; gap: 6px"><span style="width: 12px; height: 12px; border-radius: 50%; background: #08A9D9"></span><span style="width: 12px; height: 12px; border-radius: 50%; background: #96C314"></span><span style="width: 12px; height: 12px; border-radius: 50%; background: #FE990E"></span><span style="width: 12px; height: 12px; border-radius: 50%; background: #BE1578"></span></div>
-<span style="font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 27px; color: #FF9A5C; letter-spacing: 0.02em">SMARTFIX SERVIS</span>
-<div style="display: flex; gap: 14px; align-items: center; margin-top: 6px"><a href="https://www.facebook.com/profile.php?id=61585351210574" target="_blank" rel="noopener" aria-label="SMARTFIX SERVIS na Facebook" title="Facebook" style="width: 48px; height: 48px; border-radius: 50%; background: #1877F2; color: #FFFFFF; display: flex; align-items: center; justify-content: center; text-decoration: none"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M14 8.5V6.8c0-.8.5-1.3 1.4-1.3H17V2.3C16.5 2.2 15.4 2 14.2 2 11.6 2 10 3.6 10 6.4v2.1H7.3v3.6H10V22h4v-9.9h2.9l.5-3.6z"></path></svg></a><a href="https://www.instagram.com/smart_fix_servis" target="_blank" rel="noopener" aria-label="SMARTFIX SERVIS na Instagram" title="Instagram" style="width: 48px; height: 48px; border-radius: 50%; background: #E1306C; color: #FFFFFF; display: flex; align-items: center; justify-content: center; text-decoration: none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor"></circle></svg></a><a href="https://www.tiktok.com/@smartfixservis" target="_blank" rel="noopener" aria-label="SMARTFIX SERVIS na TikTok" title="TikTok" style="width: 48px; height: 48px; border-radius: 50%; background: #000000; border: 1.5px solid rgba(255,255,255,0.4); box-sizing: border-box; color: #FFFFFF; display: flex; align-items: center; justify-content: center; text-decoration: none"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 2h-3.4v13.4a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.1a6.4 6.4 0 1 0 5.4 6.3V8.6a8 8 0 0 0 4.4 1.4V6.6c-2.4 0-4.4-2-4.4-4.6z"></path></svg></a></div>
-</div>
-<div style="display: flex; flex-direction: column; gap: 26px">
-<span style="font-size: 13px; font-weight: 700; letter-spacing: 0.22em; color: #FFFFFF; text-transform: uppercase">Meni</span>
-<div style="display: grid; grid-template-columns: repeat(2, max-content); column-gap: 56px; row-gap: 22px">
-<a href="index.html#pocetna" style="color: #C9CED8; text-decoration: none; font-size: 13px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase">Početna</a>
-<a href="index.html#kako-radimo" style="color: #C9CED8; text-decoration: none; font-size: 13px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase">Kako radimo?</a>
-<a href="index.html#usluge" style="color: #C9CED8; text-decoration: none; font-size: 13px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase">Usluge</a>
-<a href="index.html#kontakt" style="color: #C9CED8; text-decoration: none; font-size: 13px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase">Kontakt</a>
-<a href="index.html#galerija" style="color: #C9CED8; text-decoration: none; font-size: 13px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase">Galerija radova</a>
-</div>
-</div>
-<div style="display: flex; flex-direction: column; gap: 22px; justify-self: end">
-<span style="font-size: 13px; font-weight: 700; letter-spacing: 0.22em; color: #FFFFFF; text-transform: uppercase">Javite se</span>
-<a href="tel:+38762506782" style="display: flex; align-items: center; gap: 14px; color: #E6E9EF; font-size: 15px; text-decoration: none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"></path></svg><span>062/506-782</span></a>
-<a href="mailto:smartfixserviss@gmail.com" style="display: flex; align-items: center; gap: 14px; color: #E6E9EF; font-size: 15px; text-decoration: none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg><span>smartfixserviss@gmail.com</span></a>
-<div style="display: flex; align-items: center; gap: 14px; color: #E6E9EF; font-size: 15px; text-decoration: none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg><span>Pon – pet: 08:00 – 16:30</span></div>
-</div>
-</div>
-<div style="border-top: 1px solid #333B4A; padding-top: 24px; font-size: 13px; color: #9AA1AE">© 2026 SMARTFIX SERVIS</div>
-</div>
-</div></div>
-<script>
-(function () {
-  var r = document.querySelector('.sf-desk > .sf-root');
-  function fit() { var w = document.documentElement.clientWidth; r.style.zoom = w >= 1024 ? String(w / 1440) : '1'; }
-  fit(); window.addEventListener('resize', fit);
-})();
-</script>
-<div class="sf-mob"><div class="sf-root" style="width: 100%; display: flex; flex-direction: column; background: #FFFFFF; font-family: 'DM Sans', system-ui, sans-serif; color: #1B2230; overflow: hidden">
-
-<!-- Traka koja klizi: besplatno preuzimanje -->
-<div style="height: 40px; flex-shrink: 0; margin: 8px 12px 0; border-radius: 999px; background: #FF751F; color: #FFFFFF; font-size: 15px; font-weight: 700; letter-spacing: 0.02em; overflow: hidden; display: flex; align-items: center">
-<div class="sf-ticker"><div style="display: flex"><span style="display: inline-flex; align-items: center; white-space: nowrap">Besplatno preuzimanje i vraćanje uređaja u Sarajevu!<span style="display: inline-flex; gap: 5px; margin: 0 20px"><span style="width: 7px; height: 7px; border-radius: 50%; background: #08A9D9"></span><span style="width: 7px; height: 7px; border-radius: 50%; background: #96C314"></span><span style="width: 7px; height: 7px; border-radius: 50%; background: #FFFFFF"></span><span style="width: 7px; height: 7px; border-radius: 50%; background: #BE1578"></span></span></span><span style="display: inline-flex; align-items: center; white-space: nowrap">Besplatno preuzimanje i vraćanje uređaja u Sarajevu!<span style="display: inline-flex; gap: 5px; margin: 0 20px"><span style="width: 7px; height: 7px; border-radius: 50%; background: #08A9D9"></span><span style="width: 7px; height: 7px; border-radius: 50%; background: #96C314"></span><span style="width: 7px; height: 7px; border-radius: 50%; background: #FFFFFF"></span><span style="width: 7px; height: 7px; border-radius: 50%; background: #BE1578"></span></span></span><span style="display: inline-flex; align-items: center; white-space: nowrap">Besplatno preuzimanje i vraćanje uređaja u Sarajevu!<span style="display: inline-flex; gap: 5px; margin: 0 20px"><span style="width: 7px; height: 7px; border-radius: 50%; background: #08A9D9"></span><span style="width: 7px; height: 7px; border-radius: 50%; background: #96C314"></span><span style="width: 7px; height: 7px; border-radius: 50%; background: #FFFFFF"></span><span style="width: 7px; height: 7px; border-radius: 50%; background: #BE1578"></span></span></span><span style="display: inline-flex; align-items: center; white-space: nowrap">Besplatno preuzimanje i vraćanje uređaja u Sarajevu!<span style="display: inline-flex; gap: 5px; margin: 0 20px"><span style="width: 7px; height: 7px; border-radius: 50%; background: #08A9D9"></span><span style="width: 7px; height: 7px; border-radius: 50%; background: #96C314"></span><span style="width: 7px; height: 7px; border-radius: 50%; background: #FFFFFF"></span><span style="width: 7px; height: 7px; border-radius: 50%; background: #BE1578"></span></span></span><span style="display: inline-flex; align-items: center; white-space: nowrap">Besplatno preuzimanje i vraćanje uređaja u Sarajevu!<span style="display: inline-flex; gap: 5px; margin: 0 20px"><span style="width: 7px; height: 7px; border-radius: 50%; background: #08A9D9"></span><span style="width: 7px; height: 7px; border-radius: 50%; background: #96C314"></span><span style="width: 7px; height: 7px; border-radius: 50%; background: #FFFFFF"></span><span style="width: 7px; height: 7px; border-radius: 50%; background: #BE1578"></span></span></span><span style="display: inline-flex; align-items: center; white-space: nowrap">Besplatno preuzimanje i vraćanje uređaja u Sarajevu!<span style="display: inline-flex; gap: 5px; margin: 0 20px"><span style="width: 7px; height: 7px; border-radius: 50%; background: #08A9D9"></span><span style="width: 7px; height: 7px; border-radius: 50%; background: #96C314"></span><span style="width: 7px; height: 7px; border-radius: 50%; background: #FFFFFF"></span><span style="width: 7px; height: 7px; border-radius: 50%; background: #BE1578"></span></span></span><span style="display: inline-flex; align-items: center; white-space: nowrap">Besplatno preuzimanje i vraćanje uređaja u Sarajevu!<span style="display: inline-flex; gap: 5px; margin: 0 20px"><span style="width: 7px; height: 7px; border-radius: 50%; background: #08A9D9"></span><span style="width: 7px; height: 7px; border-radius: 50%; background: #96C314"></span><span style="width: 7px; height: 7px; border-radius: 50%; background: #FFFFFF"></span><span style="width: 7px; height: 7px; border-radius: 50%; background: #BE1578"></span></span></span><span style="display: inline-flex; align-items: center; white-space: nowrap">Besplatno preuzimanje i vraćanje uređaja u Sarajevu!<span style="display: inline-flex; gap: 5px; margin: 0 20px"><span style="width: 7px; height: 7px; border-radius: 50%; background: #08A9D9"></span><span style="width: 7px; height: 7px; border-radius: 50%; background: #96C314"></span><span style="width: 7px; height: 7px; border-radius: 50%; background: #FFFFFF"></span><span style="width: 7px; height: 7px; border-radius: 50%; background: #BE1578"></span></span></span></div><div style="display: flex"><span style="display: inline-flex; align-items: center; white-space: nowrap">Besplatno preuzimanje i vraćanje uređaja u Sarajevu!<span style="display: inline-flex; gap: 5px; margin: 0 20px"><span style="width: 7px; height: 7px; border-radius: 50%; background: #08A9D9"></span><span style="width: 7px; height: 7px; border-radius: 50%; background: #96C314"></span><span style="width: 7px; height: 7px; border-radius: 50%; background: #FFFFFF"></span><span style="width: 7px; height: 7px; border-radius: 50%; background: #BE1578"></span></span></span><span style="display: inline-flex; align-items: center; white-space: nowrap">Besplatno preuzimanje i vraćanje uređaja u Sarajevu!<span style="display: inline-flex; gap: 5px; margin: 0 20px"><span style="width: 7px; height: 7px; border-radius: 50%; background: #08A9D9"></span><span style="width: 7px; height: 7px; border-radius: 50%; background: #96C314"></span><span style="width: 7px; height: 7px; border-radius: 50%; background: #FFFFFF"></span><span style="width: 7px; height: 7px; border-radius: 50%; background: #BE1578"></span></span></span><span style="display: inline-flex; align-items: center; white-space: nowrap">Besplatno preuzimanje i vraćanje uređaja u Sarajevu!<span style="display: inline-flex; gap: 5px; margin: 0 20px"><span style="width: 7px; height: 7px; border-radius: 50%; background: #08A9D9"></span><span style="width: 7px; height: 7px; border-radius: 50%; background: #96C314"></span><span style="width: 7px; height: 7px; border-radius: 50%; background: #FFFFFF"></span><span style="width: 7px; height: 7px; border-radius: 50%; background: #BE1578"></span></span></span><span style="display: inline-flex; align-items: center; white-space: nowrap">Besplatno preuzimanje i vraćanje uređaja u Sarajevu!<span style="display: inline-flex; gap: 5px; margin: 0 20px"><span style="width: 7px; height: 7px; border-radius: 50%; background: #08A9D9"></span><span style="width: 7px; height: 7px; border-radius: 50%; background: #96C314"></span><span style="width: 7px; height: 7px; border-radius: 50%; background: #FFFFFF"></span><span style="width: 7px; height: 7px; border-radius: 50%; background: #BE1578"></span></span></span><span style="display: inline-flex; align-items: center; white-space: nowrap">Besplatno preuzimanje i vraćanje uređaja u Sarajevu!<span style="display: inline-flex; gap: 5px; margin: 0 20px"><span style="width: 7px; height: 7px; border-radius: 50%; background: #08A9D9"></span><span style="width: 7px; height: 7px; border-radius: 50%; background: #96C314"></span><span style="width: 7px; height: 7px; border-radius: 50%; background: #FFFFFF"></span><span style="width: 7px; height: 7px; border-radius: 50%; background: #BE1578"></span></span></span><span style="display: inline-flex; align-items: center; white-space: nowrap">Besplatno preuzimanje i vraćanje uređaja u Sarajevu!<span style="display: inline-flex; gap: 5px; margin: 0 20px"><span style="width: 7px; height: 7px; border-radius: 50%; background: #08A9D9"></span><span style="width: 7px; height: 7px; border-radius: 50%; background: #96C314"></span><span style="width: 7px; height: 7px; border-radius: 50%; background: #FFFFFF"></span><span style="width: 7px; height: 7px; border-radius: 50%; background: #BE1578"></span></span></span><span style="display: inline-flex; align-items: center; white-space: nowrap">Besplatno preuzimanje i vraćanje uređaja u Sarajevu!<span style="display: inline-flex; gap: 5px; margin: 0 20px"><span style="width: 7px; height: 7px; border-radius: 50%; background: #08A9D9"></span><span style="width: 7px; height: 7px; border-radius: 50%; background: #96C314"></span><span style="width: 7px; height: 7px; border-radius: 50%; background: #FFFFFF"></span><span style="width: 7px; height: 7px; border-radius: 50%; background: #BE1578"></span></span></span><span style="display: inline-flex; align-items: center; white-space: nowrap">Besplatno preuzimanje i vraćanje uređaja u Sarajevu!<span style="display: inline-flex; gap: 5px; margin: 0 20px"><span style="width: 7px; height: 7px; border-radius: 50%; background: #08A9D9"></span><span style="width: 7px; height: 7px; border-radius: 50%; background: #96C314"></span><span style="width: 7px; height: 7px; border-radius: 50%; background: #FFFFFF"></span><span style="width: 7px; height: 7px; border-radius: 50%; background: #BE1578"></span></span></span></div></div>
-</div>
-
-<!-- Zaglavlje: logo i meni -->
-<div style="position: relative; z-index: 40; height: 64px; box-sizing: border-box; padding: 0 12px; background: #FFFFFF; display: flex; justify-content: space-between; align-items: center">
-<a href="index.html" aria-label="SMARTFIX SERVIS – početna" style="display: flex; align-items: center; gap: 8px; text-decoration: none">
-<img src="assets/img/smartfix-servis-logo-servisa.png" alt="SMARTFIX SERVIS – logo servisa" width="113" height="28" loading="lazy" decoding="async" style="height: 28px; width: auto; display: block">
-<img src="assets/img/smartfix-servis.png" alt="SMARTFIX SERVIS" width="243" height="22" loading="lazy" decoding="async" style="height: 22px; width: auto; display: block">
-</a>
-<button type="button" data-on-click="menu.toggle" aria-label="Meni" style="width: 44px; height: 44px; border-radius: 50%; border: none; background: #F1F2F5; color: #1B2230; cursor: pointer; display: flex; align-items: center; justify-content: center" data-b-style="width: 44px; height: 44px; border-radius: 50%; border: none; background: {{menu.btnBg}}; color: #1B2230; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16" data-b-d="{{menu.icon}}"></path></svg></button>
-<nav aria-label="Glavni meni" style="position: absolute; top: 64px; left: 12px; right: 12px; background: #FFFFFF; border-radius: 20px; box-shadow: 0 18px 40px rgba(27,34,48,0.22); padding: 10px; flex-direction: column; gap: 2px; font-size: 17px; font-weight: 600; display: none" data-b-style="{{menu.panel}}">
-<a href="index.html#m-pocetna" data-on-click="nv.pocetna.pick" style="text-decoration: none; padding: 14px 16px; border-radius: 14px; color: #1B2230; background: transparent" data-b-style="{{nv.pocetna.style}}">Početna</a>
-<a href="index.html#m-usluge" data-on-click="nv.usluge.pick" style="text-decoration: none; padding: 14px 16px; border-radius: 14px; color: #1B2230; background: #FF751F" data-b-style="{{nv.usluge.style}}">Usluge</a>
-<a href="index.html#m-galerija" data-on-click="nv.galerija.pick" style="text-decoration: none; padding: 14px 16px; border-radius: 14px; color: #1B2230; background: transparent" data-b-style="{{nv.galerija.style}}">Galerija radova</a>
-<a href="index.html#m-kako-radimo" data-on-click="nv.kako.pick" style="text-decoration: none; padding: 14px 16px; border-radius: 14px; color: #1B2230; background: transparent" data-b-style="{{nv.kako.style}}">Kako radimo?</a>
-<a href="index.html#m-kontakt" data-on-click="nv.kontakt.pick" style="text-decoration: none; padding: 14px 16px; border-radius: 14px; color: #1B2230; background: transparent" data-b-style="{{nv.kontakt.style}}">Kontakt</a>
-</nav>
-</div>
-
-<!-- Sadržaj podstranice -->
-<main style="background: #F7F7F4; padding: 20px 12px 36px; display: flex; flex-direction: column; gap: 24px">
-<nav aria-label="Putanja" style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-size: 13px; color: #4A5261; padding: 0 4px">
-<a href="index.html" style="color: #4A5261; text-decoration: none">Početna</a><span aria-hidden="true">/</span><a href="index.html#m-usluge" style="color: #4A5261; text-decoration: none">Usluge</a><span aria-hidden="true">/</span><span style="color: #1B2230; font-weight: 700">Električni skuteri</span>
-</nav>
-
-<div style="background: #8E1457; color: #FFFFFF; border-radius: 24px; padding: 26px 22px; display: flex; flex-direction: column; gap: 14px">
-<div style="width: 88px; height: 88px; border-radius: 50%; background: #FFFFFF; display: flex; align-items: center; justify-content: center">
-<img src="assets/img/ikona-elektricnog-skutera.png" alt="Ikona električnog skutera" width="60" height="60" decoding="async" style="width: 60px; height: 60px; display: block">
-</div>
-<span style="font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: rgba(255,255,255,0.8)">Usluge · SMARTFIX SERVIS</span>
-<h1 style="margin: 0; font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 30px; line-height: 1.1">Servis električnih skutera</h1>
-<p style="margin: 0; font-size: 15px; line-height: 1.55; color: rgba(255,255,255,0.92)">Popravljamo električne skutere (romobile) – baterije, kontrolere, motore, kočnice, gume i elektroniku.</p>
-<a href="index.html#m-usluge" style="background: #B84A08; color: #FFFFFF; font-weight: 700; font-size: 15px; text-decoration: none; padding: 12px 22px; border-radius: 999px; align-self: flex-start; margin-top: 4px">← Sve usluge</a>
-</div>
-
-<section style="display: flex; flex-direction: column; gap: 14px">
-<h2 style="margin: 0; padding: 0 4px; font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 26px; line-height: 1.15">Šta popravljamo?</h2>
-<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px">
-<li style="background: #FFFFFF; border: 1px solid #ECEEF2; border-radius: 16px; padding: 14px 16px; display: flex; gap: 12px; align-items: center"><span style="flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%; background: #8E1457; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span style="font-size: 15px; font-weight: 500; line-height: 1.4">Popravak i reparacija baterija</span></li>
-<li style="background: #FFFFFF; border: 1px solid #ECEEF2; border-radius: 16px; padding: 14px 16px; display: flex; gap: 12px; align-items: center"><span style="flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%; background: #8E1457; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span style="font-size: 15px; font-weight: 500; line-height: 1.4">Zamjena kontrolera</span></li>
-<li style="background: #FFFFFF; border: 1px solid #ECEEF2; border-radius: 16px; padding: 14px 16px; display: flex; gap: 12px; align-items: center"><span style="flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%; background: #8E1457; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span style="font-size: 15px; font-weight: 500; line-height: 1.4">Popravak motora i reparacija instalacije motora</span></li>
-<li style="background: #FFFFFF; border: 1px solid #ECEEF2; border-radius: 16px; padding: 14px 16px; display: flex; gap: 12px; align-items: center"><span style="flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%; background: #8E1457; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span style="font-size: 15px; font-weight: 500; line-height: 1.4">Zamjena kočnica (zamjena diskova i disk pločica)</span></li>
-<li style="background: #FFFFFF; border: 1px solid #ECEEF2; border-radius: 16px; padding: 14px 16px; display: flex; gap: 12px; align-items: center"><span style="flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%; background: #8E1457; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span style="font-size: 15px; font-weight: 500; line-height: 1.4">Zamjena gasa</span></li>
-<li style="background: #FFFFFF; border: 1px solid #ECEEF2; border-radius: 16px; padding: 14px 16px; display: flex; gap: 12px; align-items: center"><span style="flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%; background: #8E1457; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span style="font-size: 15px; font-weight: 500; line-height: 1.4">Zamjena guma</span></li>
-<li style="background: #FFFFFF; border: 1px solid #ECEEF2; border-radius: 16px; padding: 14px 16px; display: flex; gap: 12px; align-items: center"><span style="flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%; background: #8E1457; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span style="font-size: 15px; font-weight: 500; line-height: 1.4">Reparacija amortizera</span></li>
-<li style="background: #FFFFFF; border: 1px solid #ECEEF2; border-radius: 16px; padding: 14px 16px; display: flex; gap: 12px; align-items: center"><span style="flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%; background: #8E1457; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span style="font-size: 15px; font-weight: 500; line-height: 1.4">Zamjena slomljenih ramova</span></li>
-<li style="background: #FFFFFF; border: 1px solid #ECEEF2; border-radius: 16px; padding: 14px 16px; display: flex; gap: 12px; align-items: center"><span style="flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%; background: #8E1457; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span style="font-size: 15px; font-weight: 500; line-height: 1.4">Popravak elektronike</span></li>
-<li style="background: #FFFFFF; border: 1px solid #ECEEF2; border-radius: 16px; padding: 14px 16px; display: flex; gap: 12px; align-items: center"><span style="flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%; background: #8E1457; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span style="font-size: 15px; font-weight: 500; line-height: 1.4">Zamjena sajli</span></li>
-<li style="background: #FFFFFF; border: 1px solid #ECEEF2; border-radius: 16px; padding: 14px 16px; display: flex; gap: 12px; align-items: center"><span style="flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%; background: #8E1457; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span style="font-size: 15px; font-weight: 500; line-height: 1.4">Zamjena displeja na skuteru</span></li>
-<li style="background: #FFFFFF; border: 1px solid #ECEEF2; border-radius: 16px; padding: 14px 16px; display: flex; gap: 12px; align-items: center"><span style="flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%; background: #8E1457; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span style="font-size: 15px; font-weight: 500; line-height: 1.4">Zamjena HALL senzora</span></li>
-<li style="background: #FFFFFF; border: 1px solid #ECEEF2; border-radius: 16px; padding: 14px 16px; display: flex; gap: 12px; align-items: center"><span style="flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%; background: #8E1457; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span style="font-size: 15px; font-weight: 500; line-height: 1.4">Urezivanje navoja</span></li>
-<li style="background: #FFFFFF; border: 1px solid #ECEEF2; border-radius: 16px; padding: 14px 16px; display: flex; gap: 12px; align-items: center"><span style="flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%; background: #8E1457; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span style="font-size: 15px; font-weight: 500; line-height: 1.4">Zamjena ležajeva</span></li>
-<li style="background: #FFFFFF; border: 1px solid #ECEEF2; border-radius: 16px; padding: 14px 16px; display: flex; gap: 12px; align-items: center"><span style="flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%; background: #8E1457; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span style="font-size: 15px; font-weight: 500; line-height: 1.4">Zamjena guvernala (upravljača)</span></li>
-<li style="background: #FFFFFF; border: 1px solid #ECEEF2; border-radius: 16px; padding: 14px 16px; display: flex; gap: 12px; align-items: center"><span style="flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%; background: #8E1457; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span style="font-size: 15px; font-weight: 500; line-height: 1.4">Zamjena preklopnog mehanizma</span></li>
-<li style="background: #FFFFFF; border: 1px solid #ECEEF2; border-radius: 16px; padding: 14px 16px; display: flex; gap: 12px; align-items: center"><span style="flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%; background: #8E1457; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span style="font-size: 15px; font-weight: 500; line-height: 1.4">Reparacija i ozračivanje kočnica</span></li>
-<li style="background: #FFFFFF; border: 1px solid #ECEEF2; border-radius: 16px; padding: 14px 16px; display: flex; gap: 12px; align-items: center"><span style="flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%; background: #8E1457; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span style="font-size: 15px; font-weight: 500; line-height: 1.4">Zamjena BMS-a na baterijama</span></li>
-<li style="background: #FFFFFF; border: 1px solid #ECEEF2; border-radius: 16px; padding: 14px 16px; display: flex; gap: 12px; align-items: center"><span style="flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%; background: #8E1457; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span style="font-size: 15px; font-weight: 500; line-height: 1.4">Zamjena prednjeg i zadnjeg svjetla</span></li>
-</ul>
-<p style="margin: 0; padding: 0 4px; font-size: 14px; line-height: 1.5; color: #4A5261">Ne vidite svoj kvar na listi? Nazovite nas na <a href="tel:+38762506782" style="color: #B84A08; font-weight: 700">062/506-782</a> da provjerimo možemo li pomoći.</p>
-</section>
-
-<div style="background: #1B2230; color: #FFFFFF; border-radius: 24px; padding: 26px 22px; display: flex; flex-direction: column; gap: 14px">
-<h2 style="margin: 0; font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 22px; line-height: 1.2">Cijena i rok popravke</h2>
-<p style="margin: 0; font-size: 14px; line-height: 1.55; color: #C9CED8">Nazovite nas ili pošaljite upit. Navedite tačan model uređaja i opišite kvar. Na području Sarajeva nudimo besplatno preuzimanje uređaja na servis.</p>
-<a href="tel:+38762506782" style="background: #FF751F; color: #FFFFFF; text-decoration: none; font-weight: 700; font-size: 18px; height: 56px; border-radius: 999px; display: flex; align-items: center; justify-content: center; margin-top: 4px">Pozovite nas</a>
-<a href="index.html#m-kontakt" style="color: #FFFFFF; font-weight: 700; font-size: 16px; text-align: center">Pošaljite upit</a>
-</div>
-
-<div style="display: flex; flex-direction: column; gap: 14px; padding: 0 4px; font-size: 15px; font-weight: 700">
-<a href="index.html#m-galerija" style="color: #B84A08">Pogledajte videe naših popravki →</a>
-</div>
-</main>
-
-<!-- Podnožje -->
-<div style="flex-grow: 1; background: #1B2230; color: #C9CED8; padding: 40px 20px 28px; display: flex; flex-direction: column; gap: 32px">
-<div style="display: flex; flex-direction: column; gap: 12px">
-<div style="display: flex; gap: 6px"><span style="width: 11px; height: 11px; border-radius: 50%; background: #08A9D9"></span><span style="width: 11px; height: 11px; border-radius: 50%; background: #96C314"></span><span style="width: 11px; height: 11px; border-radius: 50%; background: #FE990E"></span><span style="width: 11px; height: 11px; border-radius: 50%; background: #BE1578"></span></div>
-<span style="font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 26px; color: #FF9A5C; letter-spacing: 0.02em">SMARTFIX SERVIS</span>
-<div style="display: flex; gap: 14px; align-items: center; margin-top: 4px"><a href="https://www.facebook.com/profile.php?id=61585351210574" target="_blank" rel="noopener" aria-label="SMARTFIX SERVIS na Facebook" title="Facebook" style="width: 44px; height: 44px; border-radius: 50%; background: #1877F2; color: #FFFFFF; display: flex; align-items: center; justify-content: center; text-decoration: none"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M14 8.5V6.8c0-.8.5-1.3 1.4-1.3H17V2.3C16.5 2.2 15.4 2 14.2 2 11.6 2 10 3.6 10 6.4v2.1H7.3v3.6H10V22h4v-9.9h2.9l.5-3.6z"></path></svg></a><a href="https://www.instagram.com/smart_fix_servis" target="_blank" rel="noopener" aria-label="SMARTFIX SERVIS na Instagram" title="Instagram" style="width: 44px; height: 44px; border-radius: 50%; background: #E1306C; color: #FFFFFF; display: flex; align-items: center; justify-content: center; text-decoration: none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor"></circle></svg></a><a href="https://www.tiktok.com/@smartfixservis" target="_blank" rel="noopener" aria-label="SMARTFIX SERVIS na TikTok" title="TikTok" style="width: 44px; height: 44px; border-radius: 50%; background: #000000; border: 1.5px solid rgba(255,255,255,0.4); box-sizing: border-box; color: #FFFFFF; display: flex; align-items: center; justify-content: center; text-decoration: none"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 2h-3.4v13.4a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.1a6.4 6.4 0 1 0 5.4 6.3V8.6a8 8 0 0 0 4.4 1.4V6.6c-2.4 0-4.4-2-4.4-4.6z"></path></svg></a></div>
-</div>
-<div style="display: flex; flex-direction: column; gap: 18px">
-<span style="font-size: 14px; font-weight: 700; letter-spacing: 0.22em; color: #FFFFFF; text-transform: uppercase">Meni</span>
-<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 20px; row-gap: 16px">
-<a href="index.html#m-pocetna" style="color: #C9CED8; text-decoration: none; font-size: 14px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase">Početna</a>
-<a href="index.html#m-kako-radimo" style="color: #C9CED8; text-decoration: none; font-size: 14px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase">Kako radimo?</a>
-<a href="index.html#m-usluge" style="color: #C9CED8; text-decoration: none; font-size: 14px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase">Usluge</a>
-<a href="index.html#m-kontakt" style="color: #C9CED8; text-decoration: none; font-size: 14px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase">Kontakt</a>
-<a href="index.html#m-galerija" style="color: #C9CED8; text-decoration: none; font-size: 14px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase">Galerija radova</a>
-</div>
-</div>
-<div style="display: flex; flex-direction: column; gap: 16px">
-<span style="font-size: 14px; font-weight: 700; letter-spacing: 0.22em; color: #FFFFFF; text-transform: uppercase">Javite se</span>
-<a href="tel:+38762506782" style="display: flex; align-items: center; gap: 12px; color: #E6E9EF; font-size: 16px; text-decoration: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"></path></svg><span>062/506-782</span></a>
-<a href="mailto:smartfixserviss@gmail.com" style="display: flex; align-items: center; gap: 12px; color: #E6E9EF; font-size: 16px; text-decoration: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg><span>smartfixserviss@gmail.com</span></a>
-<div style="display: flex; align-items: center; gap: 12px; color: #E6E9EF; font-size: 16px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg><span>Pon – pet: 08:00 – 16:30</span></div>
-</div>
-<div style="border-top: 1px solid #333B4A; padding-top: 20px; font-size: 14px; color: #9AA1AE">© 2026 SMARTFIX SERVIS</div>
-</div>
-
-</div></div>
-<script>
-
-class DCLogic {
-  constructor(props) { this.props = props || {}; this.state = {}; }
-  setState(u) { var p = typeof u === 'function' ? u(this.state) : u; Object.assign(this.state, p); if (this.__render) this.__render(); }
-  forceUpdate() { if (this.__render) this.__render(); }
-}
-function sfMount(root, Comp) {
-  var inst = new Comp({}), vals = {};
-  var get = function (p) { return p.trim().split('.').reduce(function (o, k) { return o == null ? o : o[k]; }, vals); };
-  var bound = [];
-  root.querySelectorAll('*').forEach(function (el) {
-    for (var i = 0; i < el.attributes.length; i++) {
-      var a = el.attributes[i];
-      if (a.name.indexOf('data-b-') === 0) bound.push([el, a.name.slice(7), a.value]);
-      else if (a.name.indexOf('data-on-') === 0) (function (path, type) { el.addEventListener(type, function (e) { var f = get(path); if (typeof f === 'function') f(e); }); })(a.value, a.name.slice(8));
-    }
-  });
-  inst.__render = function () {
-    vals = inst.renderVals();
-    bound.forEach(function (b) {
-      var v = b[2].replace(/\{\{\s*([^}]+?)\s*\}\}/g, function (_, p) { var x = get(p); return x == null ? '' : String(x); });
-      if (b[0].getAttribute(b[1]) !== v) b[0].setAttribute(b[1], v);
-    });
-  };
-  inst.__render();
-  if (inst.componentDidMount) inst.componentDidMount();
-}
-var SfDesk = (function () {
-
-class Component extends DCLogic {
-  renderVals() {
-    return {};
-  }
-}
-
-return Component;
-})();
-var SfMob = (function () {
-
-class Component extends DCLogic {
-  constructor(props) {
-    super(props);
-    this.state = { menu: false, navActive: 'usluge' };
-  }
-  renderVals() {
-    var self = this;
-    // Meni (hamburger)
-    var menuOpen = !!this.state.menu;
-    var menu = {
-      open: menuOpen,
-      toggle: function () { self.setState({ menu: !self.state.menu }); },
-      panel: 'position: absolute; top: 64px; left: 12px; right: 12px; background: #FFFFFF; border-radius: 20px; box-shadow: 0 18px 40px rgba(27,34,48,0.22); padding: 10px; flex-direction: column; gap: 2px; font-size: 17px; font-weight: 600; display: ' + (menuOpen ? 'flex' : 'none'),
-      btnBg: menuOpen ? '#FF751F' : '#F1F2F5',
-      icon: menuOpen ? 'M6 6l12 12M18 6L6 18' : 'M4 7h16M4 12h16M4 17h16'
-    };
-    var navActive = this.state.navActive;
-    var nv = {};
-    ['pocetna', 'usluge', 'galerija', 'kako', 'kontakt'].forEach(function (id) {
-      var on = id === navActive;
-      nv[id] = {
-        pick: function () { self.setState({ navActive: id, menu: false }); },
-        style: 'text-decoration: none; padding: 14px 16px; border-radius: 14px; color: #1B2230; background: ' + (on ? '#FF751F' : 'transparent')
-      };
-    });
-    return { menu: menu, nv: nv };
-  }
-}
-
-return Component;
-})();
-sfMount(document.querySelector('.sf-desk > .sf-root'), SfDesk);
-sfMount(document.querySelector('.sf-mob > .sf-root'), SfMob);
-</script>
+<footer class="foot">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="SMARTFIX SERVIS – početna"><img src="assets/img/smartfix-servis-logo-servisa.png" alt="" width="138" height="34"><img class="word" src="assets/img/smartfix-servis.png" alt="SMARTFIX SERVIS" width="303" height="28"></a>
+    <nav aria-label="Footer"><a href="index.html#usluge" data-i18n="nav1">Usluge</a><a href="index.html#kako" data-i18n="nav2">Kako radimo?</a><a href="index.html#galerija" data-i18n="nav3">Galerija radova</a><a href="index.html#recenzije" data-i18n="r_eyebrow">Recenzije</a><a href="index.html#kontakt" data-i18n="nav4">Kontakt</a><a href="tel:+38762506782">062/506-782</a><a href="mailto:smartfixserviss@gmail.com">smartfixserviss@gmail.com</a></nav>
+    <div class="socials" aria-label="Društvene mreže">
+        <a href="https://www.facebook.com/profile.php?id=61585351210574" target="_blank" rel="noopener" aria-label="SMARTFIX SERVIS na Facebooku" style="background:#1877F2"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8.5V6.8c0-.8.5-1.3 1.4-1.3H17V2.3C16.5 2.2 15.4 2 14.2 2 11.6 2 10 3.6 10 6.4v2.1H7.3v3.6H10V22h4v-9.9h2.9l.5-3.6z"/></svg></a>
+        <a href="https://www.instagram.com/smart_fix_servis" target="_blank" rel="noopener" aria-label="SMARTFIX SERVIS na Instagramu" style="background:#E1306C"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg></a>
+        <a href="https://www.tiktok.com/@smartfixservis" target="_blank" rel="noopener" aria-label="SMARTFIX SERVIS na TikToku" style="background:#000"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 2h-3.4v13.4a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.1a6.4 6.4 0 1 0 5.4 6.3V8.6a8 8 0 0 0 4.4 1.4V6.6c-2.4 0-4.4-2-4.4-4.6z"/></svg></a>
+      </div>
+    <span>© 2026 SMARTFIX SERVIS · Mitra Šućura 82, Hotonj–Vogošća</span>
+  </div>
+</footer>
+<script>addEventListener('scroll',()=>document.getElementById('nav').classList.toggle('scrolled',scrollY>10),{passive:true});</script>
 </body>
 </html>
