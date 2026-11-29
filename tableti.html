@@ -467,6 +467,44 @@ h2,h3,.why-item .big,.panel .vlabel,.phone strong{font-family:var(--f-body);font
 .hero .hero-cta{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;width:100%}
 .hero .hero-cta .btn{justify-content:center;width:100%;min-width:0}
 @media (max-width:600px){.hero .hero-cta{flex-direction:unset}.hero .hero-cta .btn{padding:.9rem .6rem;font-size:.95rem;gap:.4rem}}
+
+.rate{max-height:min(92vh,92dvh);overflow-y:auto;overscroll-behavior:contain}
+.rate-stars>*{display:block;width:56px;height:56px;border:0;background:none;padding:4px;cursor:pointer;border-radius:12px;transition:transform .2s}
+.rate-stars>* svg{width:100%;height:100%;fill:rgba(255,194,26,.28);transition:fill .2s,filter .2s}
+.rate-stars>.on svg{fill:#FFC21A;filter:drop-shadow(0 0 10px rgba(255,194,26,.55))}
+.rate-stars>*:hover{transform:scale(1.12)}
+@media (max-width:480px){.rate-stars>*{width:46px;height:46px}}
+.rate.fbmode{padding:0;width:min(600px,calc(100vw - 24px))}
+.fb-top{padding:2.4rem 2rem 1.6rem}
+.fb-stars{display:flex;justify-content:center;gap:.35rem;margin-top:1.1rem}
+.fb-stars svg{width:30px;height:30px;fill:rgba(255,194,26,.28)}
+.fb-stars svg.on{fill:#FFC21A}
+.fb-form{background:#fff;color:var(--fg);text-align:left;border-radius:24px;margin:0 10px 10px;padding:1.6rem 1.5rem 1.4rem;display:flex;flex-direction:column}
+.fb-form h3{font-size:1.35rem;margin:0}
+.rate .fb-form .fb-sub{color:var(--muted);font-size:.98rem;margin:.4rem 0 .4rem;max-width:none}
+.fb-form input,.fb-form select,.fb-form textarea{margin:0}
+.fb-form label{font-weight:700;font-size:.95rem;margin:.85rem 0 .35rem;padding:0}
+.fb-form label b{color:#E4572E}
+.fb-form label em{font-style:normal;font-weight:500;color:var(--muted)}
+.fb-form input:not([type=hidden]):not(.fb-file),.fb-form select,.fb-form textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:.8rem .95rem;font:inherit;font-size:16px;color:var(--fg);background:#fff}
+.fb-form select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 18px) 52%,calc(100% - 13px) 52%;background-size:5px 5px;background-repeat:no-repeat;padding-right:2.2rem}
+.fb-form input:focus,.fb-form select:focus,.fb-form textarea:focus{outline:none;border-color:#FFC21A;box-shadow:0 0 0 3px rgba(255,194,26,.25)}
+.fb-form textarea{resize:vertical;min-height:100px}
+.fb-tel{display:flex;border:1.5px solid var(--line);border-radius:12px;overflow:hidden}
+.fb-tel:focus-within{border-color:#FFC21A;box-shadow:0 0 0 3px rgba(255,194,26,.25)}
+.fb-tel .fb-cc{display:flex;align-items:center;gap:.45rem;padding:0 .8rem;background:#F4F3EF;font-weight:700;border-right:1.5px solid var(--line)}
+.fb-tel .fb-cc svg{width:22px;height:15px;border-radius:2px}
+.fb-form .fb-tel input{border:0!important;box-shadow:none!important;border-radius:0}
+.fb-up{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:.4rem;border:1.5px dashed var(--line);border-radius:14px;padding:1.2rem;cursor:pointer;color:var(--muted);font-weight:600!important;margin-top:0!important;text-align:center}
+.fb-up:hover{border-color:#FFC21A;color:var(--fg)}
+.fb-up svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.fb-file{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.fb-send{margin-top:1.3rem;background:#18202F;color:#FFC21A;border:0;border-radius:999px;padding:1rem 1.4rem;font:700 1.05rem var(--f-body);cursor:pointer;transition:transform .2s,background .2s}
+.fb-send:hover{background:#0F1520;transform:translateY(-2px)}
+.fb-g{margin-top:1rem;text-align:center;font-size:.85rem;color:var(--muted)}
+.fb-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:200;background:#18202F;color:#fff;padding:1rem 1.4rem;border-radius:16px;box-shadow:0 20px 40px -15px rgba(0,0,0,.5);width:max-content;max-width:calc(100vw - 32px)}
+.fb-toast b{color:#FFC21A}
+@media (max-width:480px){.fb-top{padding:2.2rem 1.1rem 1.3rem}.fb-form{padding:1.3rem 1.1rem 1.2rem}}
 .reveal{will-change:transform}
 @media (prefers-reduced-motion: reduce){*{transition:none!important}}
 </style>
@@ -527,49 +565,55 @@ h2,h3,.why-item .big,.panel .vlabel,.phone strong{font-family:var(--f-body);font
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
   <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.5 8.5 0 0 1-3.8-.9L3 21l1.9-5.2A8.4 8.4 0 0 1 12 3a8.4 8.4 0 0 1 9 8.5z"/></symbol>
 </svg>
-<div class="ticker" aria-label="Besplatno preuzimanje i vraćanje uređaja u Sarajevu"><div class="ticker-track" aria-hidden="true"><span><em style="font-style:normal">Besplatno preuzimanje i vraćanje uređaja u Sarajevu!</em><b><i></i><i></i><i></i><i></i></b></span><span><em style="font-style:normal">Besplatno preuzimanje i vraćanje uređaja u Sarajevu!</em><b><i></i><i></i><i></i><i></i></b></span><span><em style="font-style:normal">Besplatno preuzimanje i vraćanje uređaja u Sarajevu!</em><b><i></i><i></i><i></i><i></i></b></span><span><em style="font-style:normal">Besplatno preuzimanje i vraćanje uređaja u Sarajevu!</em><b><i></i><i></i><i></i><i></i></b></span></div></div>
+<div class="ticker" aria-label="Besplatno preuzimanje i vraćanje uređaja u Sarajevu"><div class="ticker-track" aria-hidden="true"><span><em style="font-style:normal" data-i18n="ticker">Besplatno preuzimanje i vraćanje uređaja u Sarajevu!</em><b><i></i><i></i><i></i><i></i></b></span><span><em style="font-style:normal" data-i18n="ticker">Besplatno preuzimanje i vraćanje uređaja u Sarajevu!</em><b><i></i><i></i><i></i><i></i></b></span><span><em style="font-style:normal" data-i18n="ticker">Besplatno preuzimanje i vraćanje uređaja u Sarajevu!</em><b><i></i><i></i><i></i><i></i></b></span><span><em style="font-style:normal" data-i18n="ticker">Besplatno preuzimanje i vraćanje uređaja u Sarajevu!</em><b><i></i><i></i><i></i><i></i></b></span></div></div>
 <header class="nav" id="nav">
   <div class="wrap">
     <a class="logo" href="index.html" aria-label="SMARTFIX SERVIS – početna"><img src="assets/img/smartfix-servis-logo-servisa.png" alt="SMARTFIX SERVIS – logo servisa" width="138" height="34">
       <img class="word" src="assets/img/smartfix-servis.png" alt="SMARTFIX SERVIS" width="303" height="28"></a>
     <ul class="nav-links">
-      <li><a href="index.html#usluge">Usluge</a></li>
-      <li><a href="index.html#kako">Kako radimo?</a></li>
-      <li><a href="index.html#galerija">Galerija radova</a></li>
-      <li><a href="index.html#recenzije">Recenzije</a></li>
-      <li><a href="index.html#kontakt">Kontakt</a></li>
+      <li><a href="index.html#usluge" data-i18n="nav1">Usluge</a></li>
+      <li><a href="index.html#kako" data-i18n="nav2">Kako radimo?</a></li>
+      <li><a href="index.html#galerija" data-i18n="nav3">Galerija radova</a></li>
+      <li><a href="index.html#recenzije" data-i18n="r_eyebrow">Recenzije</a></li>
+      <li><a href="index.html#kontakt" data-i18n="nav4">Kontakt</a></li>
     </ul>
+    <div class="nav-right">
+      <div class="lang" role="group" aria-label="Jezik / Language">
+        <button type="button" id="lang-sr" aria-pressed="true">BS</button>
+        <button type="button" id="lang-en" aria-pressed="false">EN</button>
+      </div>
+    </div>
   </div>
 </header>
 <main class="wrap">
-  <nav class="crumbs" aria-label="Putanja"><a href="index.html">Početna</a><span aria-hidden="true">/</span><a href="index.html#usluge">Usluge</a><span aria-hidden="true">/</span><b>Tableti</b></nav>
+  <nav class="crumbs" aria-label="Putanja"><a href="index.html" data-i18n="cr1">Početna</a><span aria-hidden="true">/</span><a href="index.html#usluge" data-i18n="cr2">Usluge</a><span aria-hidden="true">/</span><b data-i18n="cr3">Tableti</b></nav>
   <section class="shero reveal" style="--c:#F26B12">
     <div>
-      <div class="eyebrow"><span class="dots"><i></i><i></i><i></i><i></i></span><span>Usluge · SMARTFIX SERVIS</span></div>
-      <h1>Servis tableta</h1>
-      <p>Mijenjamo razbijene ekrane, baterije i module punjenja na tabletima, te rješavamo softverske probleme.</p>
+      <div class="eyebrow"><span class="dots"><i></i><i></i><i></i><i></i></span><span data-i18n="eye">Usluge · SMARTFIX SERVIS</span></div>
+      <h1 data-i18n="h1">Servis tableta</h1>
+      <p data-i18n="intro">Mijenjamo razbijene ekrane, baterije i module punjenja na tabletima, te rješavamo softverske probleme.</p>
     </div>
     <div class="big-ico" aria-hidden="true"><span><svg><use href="#i-tablet"/></svg></span></div>
   </section>
   <section class="sec">
     <div class="sec-head" style="--hc:#F26B12">
-      <div><h2>Šta popravljamo?</h2></div>
+      <div><h2 data-i18n="fix">Šta popravljamo?</h2></div>
     </div>
     <ul class="fixlist">
-      <li class="reveal" style="--c:#F26B12;animation-delay:0ms"><i><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>Zamjena razbijenog ekrana (LCD)</span></li>
-      <li class="reveal" style="--c:#F26B12;animation-delay:40ms"><i><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>Zamjena baterije</span></li>
-      <li class="reveal" style="--c:#F26B12;animation-delay:80ms"><i><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>Zamjena modula za punjenje</span></li>
-      <li class="reveal" style="--c:#F26B12;animation-delay:120ms"><i><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>Zamjena konektora punjenja</span></li>
-      <li class="reveal" style="--c:#F26B12;animation-delay:160ms"><i><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>Reparacija slomljenog modula punjenja</span></li>
-      <li class="reveal" style="--c:#F26B12;animation-delay:200ms"><i><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>Rješavanje softverskih problema</span></li>
+      <li class="reveal" style="--c:#F26B12;animation-delay:0ms"><i><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span data-i18n="it0">Zamjena razbijenog ekrana (LCD)</span></li>
+      <li class="reveal" style="--c:#F26B12;animation-delay:40ms"><i><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span data-i18n="it1">Zamjena baterije</span></li>
+      <li class="reveal" style="--c:#F26B12;animation-delay:80ms"><i><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span data-i18n="it2">Zamjena modula za punjenje</span></li>
+      <li class="reveal" style="--c:#F26B12;animation-delay:120ms"><i><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span data-i18n="it3">Zamjena konektora punjenja</span></li>
+      <li class="reveal" style="--c:#F26B12;animation-delay:160ms"><i><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span data-i18n="it4">Reparacija slomljenog modula punjenja</span></li>
+      <li class="reveal" style="--c:#F26B12;animation-delay:200ms"><i><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span data-i18n="it5">Rješavanje softverskih problema</span></li>
     </ul>
-    <p class="note-line">Ne vidite svoj kvar na listi? Nazovite nas na <a href="tel:+38762506782">062/506-782</a> da provjerimo možemo li pomoći.</p>
+    <p class="note-line" data-i18n="nl">Ne vidite svoj kvar na listi? Nazovite nas na <a href="tel:+38762506782">062/506-782</a> da provjerimo možemo li pomoći.</p>
   </section>
   <section class="scta">
-    <div><h2>Cijena i rok popravke</h2><p>Nazovite nas ili pošaljite upit. Navedite tačan model uređaja i opišite kvar. Na području Sarajeva nudimo besplatno preuzimanje uređaja na servis.</p></div>
-    <div class="hero-cta"><a class="btn" href="tel:+38762506782"><svg><use href="#i-call"/></svg>Pozovite nas</a><a class="btn viber" href="viber://chat?number=%2B38762506782"><svg><use href="#i-chat"/></svg>Viber</a></div>
+    <div><h2 data-i18n="ct">Cijena i rok popravke</h2><p data-i18n="cp">Nazovite nas ili pošaljite upit. Navedite tačan model uređaja i opišite kvar. Na području Sarajeva nudimo besplatno preuzimanje uređaja na servis.</p></div>
+    <div class="hero-cta"><a class="btn" href="tel:+38762506782"><svg><use href="#i-call"/></svg><span data-i18n="cb1">Pozovite nas</span></a><a class="btn viber" href="viber://chat?number=%2B38762506782"><svg><use href="#i-chat"/></svg>Viber</a></div>
   </section>
-  <div class="backs"><a href="index.html#usluge">← Sve usluge</a><a href="index.html#galerija" style="color:var(--orange)">Pogledajte videe naših popravki →</a></div>
+  <div class="backs"><a href="index.html#usluge" data-i18n="bk1">← Sve usluge</a><a href="index.html#galerija" style="color:var(--orange)" data-i18n="bk2">Pogledajte videe naših popravki →</a></div>
 </main>
 <footer class="foot">
   <div class="wrap">
@@ -580,9 +624,10 @@ h2,h3,.why-item .big,.panel .vlabel,.phone strong{font-family:var(--f-body);font
         <a href="https://www.instagram.com/smart_fix_servis" target="_blank" rel="noopener" aria-label="SMARTFIX SERVIS na Instagramu" style="background:#E1306C"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg></a>
         <a href="https://www.tiktok.com/@smartfixservis" target="_blank" rel="noopener" aria-label="SMARTFIX SERVIS na TikToku" style="background:#000"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 2h-3.4v13.4a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.1a6.4 6.4 0 1 0 5.4 6.3V8.6a8 8 0 0 0 4.4 1.4V6.6c-2.4 0-4.4-2-4.4-4.6z"/></svg></a>
       </div>
-    <span>© 2026 SMARTFIX SERVIS · Mitra Šućura 82, Hotonj–Vogošća</span>
+    <span>© 2026 SMARTFIX SERVIS. <span data-i18n="f_rights">Sva prava zadržana.</span></span>
   </div>
 </footer>
 <script>addEventListener('scroll',()=>document.getElementById('nav').classList.toggle('scrolled',scrollY>10),{passive:true});</script>
+<script>(function(){var EN={"ticker": "Free pickup and return of your device anywhere in Sarajevo!", "nav1": "Services", "nav2": "How it works", "eye": "Services · SMARTFIX SERVIS", "nav3": "Our work", "r_eyebrow": "Reviews", "nav4": "Contact", "f_rights": "All rights reserved.", "cr1": "Home", "cr2": "Services", "cr3": "Tablets", "h1": "Tablet repair", "intro": "We replace cracked screens, batteries and charging modules on tablets, and fix software problems.", "fix": "What do we repair?", "nl": "Don't see your fault on the list? Call us on <a href=\"tel:+38762506782\">062/506-782</a> and we'll check whether we can help.", "ct": "Price and repair time", "cp": "Call us or send an inquiry. Tell us the exact device model and describe the fault. In the Sarajevo area we offer free pickup of your device for service.", "cb1": "Call us", "bk1": "← All services", "bk2": "Watch videos of our repairs →", "it0": "Cracked screen replacement (LCD)", "it1": "Battery replacement", "it2": "Charging module replacement", "it3": "Charging port replacement", "it4": "Repair of a broken charging module", "it5": "Fixing software problems"},SR={},TT={sr:document.title,en:"Tablet repair | SMARTFIX SERVIS Vogošća, Sarajevo"};document.querySelectorAll("[data-i18n]").forEach(function(el){SR[el.dataset.i18n]=el.innerHTML});function setLang(l){var d=l==="en"?EN:SR;document.querySelectorAll("[data-i18n]").forEach(function(el){var v=d[el.dataset.i18n];if(v!=null)el.innerHTML=v});document.documentElement.lang=l==="en"?"en":"bs";document.title=TT[l==="en"?"en":"sr"];document.getElementById("lang-sr").setAttribute("aria-pressed",l!=="en");document.getElementById("lang-en").setAttribute("aria-pressed",l==="en");try{localStorage.setItem("sf-lang",l)}catch(e){}document.querySelectorAll("a[href]").forEach(function(a){var h=a.getAttribute("href"),m=h.match(/^([a-z0-9-]+\.html)(\?[^#]*)?(#.*)?$/);if(m)a.setAttribute("href",m[1]+(l==="en"?"?lang=en":"")+(m[3]||""))});}document.getElementById("lang-sr").onclick=function(){setLang("sr")};document.getElementById("lang-en").onclick=function(){setLang("en")};var q=(location.search.match(/[?&]lang=(en|sr|bs)/)||[])[1],st=null;try{st=localStorage.getItem("sf-lang")}catch(e){}if((q||st)==="en")setLang("en");})();</script>
 </body>
 </html>

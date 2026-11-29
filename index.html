@@ -1110,6 +1110,7 @@ h2,h3,.why-item .big,.panel .vlabel,.phone strong{font-family:var(--f-body);font
     document.getElementById('lang-en').setAttribute('aria-pressed', l === 'en');
     updateReadout(current, true);
     try { localStorage.setItem('sf-lang', l); } catch(e) {}
+    document.querySelectorAll("a[href]").forEach(function(a){var h=a.getAttribute("href"),m=h.match(/^([a-z0-9-]+\.html)(\?[^#]*)?(#.*)?$/);if(m)a.setAttribute("href",m[1]+(l==="en"?"?lang=en":"")+(m[3]||""))});
   }
   document.getElementById('lang-sr').addEventListener('click', () => setLang('sr'));
   document.getElementById('lang-en').addEventListener('click', () => setLang('en'));
@@ -1262,7 +1263,7 @@ h2,h3,.why-item .big,.panel .vlabel,.phone strong{font-family:var(--f-body);font
     c.style.setProperty('--my', (e.clientY - r.top) + 'px');
   }));
 
-  try { if (localStorage.getItem('sf-lang') === 'en') setLang('en'); } catch(e) {}
+  { const q = (location.search.match(/[?&]lang=(en|sr|bs)/) || [])[1]; let st = null; try { st = localStorage.getItem('sf-lang'); } catch(e) {} if ((q || st) === 'en') setLang('en'); }
 
   /* ---------------- dock click (no-motion fallback) ---------------- */
   let scrollToDevice = i => setActive(i);
