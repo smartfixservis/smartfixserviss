@@ -472,6 +472,44 @@ h2,h3,.why-item .big,.panel .vlabel,.phone strong{font-family:var(--f-body);font
 .hero .hero-cta{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;width:100%}
 .hero .hero-cta .btn{justify-content:center;width:100%;min-width:0}
 @media (max-width:600px){.hero .hero-cta{flex-direction:unset}.hero .hero-cta .btn{padding:.9rem .6rem;font-size:.95rem;gap:.4rem}}
+
+.rate{max-height:min(92vh,92dvh);overflow-y:auto;overscroll-behavior:contain}
+.rate-stars>*{display:block;width:56px;height:56px;border:0;background:none;padding:4px;cursor:pointer;border-radius:12px;transition:transform .2s}
+.rate-stars>* svg{width:100%;height:100%;fill:rgba(255,194,26,.28);transition:fill .2s,filter .2s}
+.rate-stars>.on svg{fill:#FFC21A;filter:drop-shadow(0 0 10px rgba(255,194,26,.55))}
+.rate-stars>*:hover{transform:scale(1.12)}
+@media (max-width:480px){.rate-stars>*{width:46px;height:46px}}
+.rate.fbmode{padding:0;width:min(600px,calc(100vw - 24px))}
+.fb-top{padding:2.4rem 2rem 1.6rem}
+.fb-stars{display:flex;justify-content:center;gap:.35rem;margin-top:1.1rem}
+.fb-stars svg{width:30px;height:30px;fill:rgba(255,194,26,.28)}
+.fb-stars svg.on{fill:#FFC21A}
+.fb-form{background:#fff;color:var(--fg);text-align:left;border-radius:24px;margin:0 10px 10px;padding:1.6rem 1.5rem 1.4rem;display:flex;flex-direction:column}
+.fb-form h3{font-size:1.35rem;margin:0}
+.rate .fb-form .fb-sub{color:var(--muted);font-size:.98rem;margin:.4rem 0 .4rem;max-width:none}
+.fb-form input,.fb-form select,.fb-form textarea{margin:0}
+.fb-form label{font-weight:700;font-size:.95rem;margin:.85rem 0 .35rem;padding:0}
+.fb-form label b{color:#E4572E}
+.fb-form label em{font-style:normal;font-weight:500;color:var(--muted)}
+.fb-form input:not([type=hidden]):not(.fb-file),.fb-form select,.fb-form textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:.8rem .95rem;font:inherit;font-size:16px;color:var(--fg);background:#fff}
+.fb-form select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 18px) 52%,calc(100% - 13px) 52%;background-size:5px 5px;background-repeat:no-repeat;padding-right:2.2rem}
+.fb-form input:focus,.fb-form select:focus,.fb-form textarea:focus{outline:none;border-color:#FFC21A;box-shadow:0 0 0 3px rgba(255,194,26,.25)}
+.fb-form textarea{resize:vertical;min-height:100px}
+.fb-tel{display:flex;border:1.5px solid var(--line);border-radius:12px;overflow:hidden}
+.fb-tel:focus-within{border-color:#FFC21A;box-shadow:0 0 0 3px rgba(255,194,26,.25)}
+.fb-tel .fb-cc{display:flex;align-items:center;gap:.45rem;padding:0 .8rem;background:#F4F3EF;font-weight:700;border-right:1.5px solid var(--line)}
+.fb-tel .fb-cc svg{width:22px;height:15px;border-radius:2px}
+.fb-form .fb-tel input{border:0!important;box-shadow:none!important;border-radius:0}
+.fb-up{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:.4rem;border:1.5px dashed var(--line);border-radius:14px;padding:1.2rem;cursor:pointer;color:var(--muted);font-weight:600!important;margin-top:0!important;text-align:center}
+.fb-up:hover{border-color:#FFC21A;color:var(--fg)}
+.fb-up svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.fb-file{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.fb-send{margin-top:1.3rem;background:#18202F;color:#FFC21A;border:0;border-radius:999px;padding:1rem 1.4rem;font:700 1.05rem var(--f-body);cursor:pointer;transition:transform .2s,background .2s}
+.fb-send:hover{background:#0F1520;transform:translateY(-2px)}
+.fb-g{margin-top:1rem;text-align:center;font-size:.85rem;color:var(--muted)}
+.fb-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:200;background:#18202F;color:#fff;padding:1rem 1.4rem;border-radius:16px;box-shadow:0 20px 40px -15px rgba(0,0,0,.5);width:max-content;max-width:calc(100vw - 32px)}
+.fb-toast b{color:#FFC21A}
+@media (max-width:480px){.fb-top{padding:2.2rem 1.1rem 1.3rem}.fb-form{padding:1.3rem 1.1rem 1.2rem}}
 .reveal{will-change:transform}
 @media (prefers-reduced-motion: reduce){*{transition:none!important}}
 </style>
@@ -932,17 +970,59 @@ h2,h3,.why-item .big,.panel .vlabel,.phone strong{font-family:var(--f-body);font
 
 <dialog class="rate" id="rate" aria-labelledby="rate-title">
   <button class="rate-x" type="button" id="rate-x" aria-label="Zatvori">×</button>
+  <div class="rate-main" id="rate-main">
   <span class="logo-dots rate-dots" aria-hidden="true"><span style="background:var(--blue)"><svg><use href="#i-phone"/></svg></span><span style="background:var(--green)"><svg><use href="#i-laptop"/></svg></span><span style="background:var(--orange)"><svg><use href="#i-pc"/></svg></span><span style="background:var(--magenta)"><svg><use href="#i-scooter"/></svg></span></span>
   <div class="rate-eye" data-i18n="rt_eye">Recenzija</div>
   <h2 id="rate-title" data-i18n="rt_title">Vaše mišljenje nam znači!</h2>
   <div class="rate-line" aria-hidden="true"><i></i></div>
   <p data-i18n="rt_lead">Kako ste zadovoljni našom uslugom i popravkom? Vaša ocjena nam pomaže da budemo još bolji.</p>
   <div class="rate-stars" id="rate-stars" role="group" aria-label="Ocjena">
-    <a href="https://g.page/r/CXd83AQJlZAyEAE/review" target="_blank" rel="noopener" data-v="1" aria-label="1 od 5"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.5.8-4.8 4.5 1.2 6.5L12 17.3l-5.8 3.1 1.2-6.5L2.6 9.4l6.5-.8z"/></svg></a><a href="https://g.page/r/CXd83AQJlZAyEAE/review" target="_blank" rel="noopener" data-v="2" aria-label="2 od 5"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.5.8-4.8 4.5 1.2 6.5L12 17.3l-5.8 3.1 1.2-6.5L2.6 9.4l6.5-.8z"/></svg></a><a href="https://g.page/r/CXd83AQJlZAyEAE/review" target="_blank" rel="noopener" data-v="3" aria-label="3 od 5"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.5.8-4.8 4.5 1.2 6.5L12 17.3l-5.8 3.1 1.2-6.5L2.6 9.4l6.5-.8z"/></svg></a><a href="https://g.page/r/CXd83AQJlZAyEAE/review" target="_blank" rel="noopener" data-v="4" aria-label="4 od 5"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.5.8-4.8 4.5 1.2 6.5L12 17.3l-5.8 3.1 1.2-6.5L2.6 9.4l6.5-.8z"/></svg></a><a href="https://g.page/r/CXd83AQJlZAyEAE/review" target="_blank" rel="noopener" data-v="5" aria-label="5 od 5"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.5.8-4.8 4.5 1.2 6.5L12 17.3l-5.8 3.1 1.2-6.5L2.6 9.4l6.5-.8z"/></svg></a>
+    <button type="button" data-v="1" aria-label="1 od 5"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.5.8-4.8 4.5 1.2 6.5L12 17.3l-5.8 3.1 1.2-6.5L2.6 9.4l6.5-.8z"/></svg></button><button type="button" data-v="2" aria-label="2 od 5"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.5.8-4.8 4.5 1.2 6.5L12 17.3l-5.8 3.1 1.2-6.5L2.6 9.4l6.5-.8z"/></svg></button><button type="button" data-v="3" aria-label="3 od 5"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.5.8-4.8 4.5 1.2 6.5L12 17.3l-5.8 3.1 1.2-6.5L2.6 9.4l6.5-.8z"/></svg></button><a href="https://g.page/r/CXd83AQJlZAyEAE/review" target="_blank" rel="noopener" data-v="4" aria-label="4 od 5"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.5.8-4.8 4.5 1.2 6.5L12 17.3l-5.8 3.1 1.2-6.5L2.6 9.4l6.5-.8z"/></svg></a><a href="https://g.page/r/CXd83AQJlZAyEAE/review" target="_blank" rel="noopener" data-v="5" aria-label="5 od 5"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.5.8-4.8 4.5 1.2 6.5L12 17.3l-5.8 3.1 1.2-6.5L2.6 9.4l6.5-.8z"/></svg></a>
   </div>
   <div class="rate-hint" id="rate-hint" data-i18n="rt_hint">Dodirnite zvjezdicu</div>
   <div class="rate-brand">SMARTFIX SERVIS</div>
+  </div>
+  <div class="rate-fb" id="rate-fb" hidden>
+    <div class="fb-top">
+      <div class="rate-eye" data-i18n="fb_eye">Privatna poruka</div>
+      <h2 data-i18n="fb_title">Recite nam šta možemo bolje</h2>
+      <div class="rate-line" aria-hidden="true"><i></i></div>
+      <p data-i18n="fb_lead">Žao nam je. Recite nam šta nije bilo kako treba.</p>
+      <div class="fb-stars" id="fb-stars" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.5.8-4.8 4.5 1.2 6.5L12 17.3l-5.8 3.1 1.2-6.5L2.6 9.4l6.5-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.5.8-4.8 4.5 1.2 6.5L12 17.3l-5.8 3.1 1.2-6.5L2.6 9.4l6.5-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.5.8-4.8 4.5 1.2 6.5L12 17.3l-5.8 3.1 1.2-6.5L2.6 9.4l6.5-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.5.8-4.8 4.5 1.2 6.5L12 17.3l-5.8 3.1 1.2-6.5L2.6 9.4l6.5-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.5.8-4.8 4.5 1.2 6.5L12 17.3l-5.8 3.1 1.2-6.5L2.6 9.4l6.5-.8z"/></svg></div>
+    </div>
+    <form class="fb-form" id="fb-form" action="https://formsubmit.co/smartfixserviss@gmail.com" method="POST" enctype="multipart/form-data">
+      <input type="hidden" name="_subject" id="fb-subject" value="Nezadovoljni klijent – ocjena">
+      <input type="hidden" name="Ocjena" id="fb-ocjena" value="">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_next" value="https://smartfixservis.com/?hvala=1#recenzije">
+      <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="display:none">
+      <h3 data-i18n="fb_h">Žao nam je što niste zadovoljni.</h3>
+      <p class="fb-sub" data-i18n="fb_sub">Vaša poruka stiže direktno nama, nije javna. Javit ćemo vam se i potruditi se da sve ispravimo.</p>
+      <label for="fb-ime"><span data-i18n="fb_name">Vaše ime</span> <b>*</b></label>
+      <input id="fb-ime" name="Ime" required autocomplete="name" placeholder="Ime i prezime" data-ph-en="Name and surname">
+      <label for="fb-tel"><span data-i18n="fb_phone">Kontakt telefon</span> <b>*</b></label>
+      <div class="fb-tel"><span class="fb-cc"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#002395"/><path d="M8 0h14L8 20z" fill="#FECB00"/><g fill="#fff"><circle cx="9.5" cy="2" r=".9"/><circle cx="11" cy="4.4" r=".9"/><circle cx="12.5" cy="6.8" r=".9"/><circle cx="14" cy="9.2" r=".9"/><circle cx="15.5" cy="11.6" r=".9"/><circle cx="17" cy="14" r=".9"/><circle cx="18.5" cy="16.4" r=".9"/></g></svg>+387</span><input id="fb-tel" name="Telefon" type="tel" required autocomplete="tel" inputmode="tel" placeholder="61 234 567"></div>
+      <label for="fb-tip"><span data-i18n="fb_what">Šta možemo poboljšati?</span> <b>*</b></label>
+      <select id="fb-tip" name="Šta poboljšati" required>
+        <option value="" data-i18n="fb_o0">Odaberite…</option>
+        <option value="Kvalitet popravke" data-i18n="fb_o1">Kvalitet popravke</option>
+        <option value="Rok popravke" data-i18n="fb_o2">Rok popravke</option>
+        <option value="Cijena" data-i18n="fb_o3">Cijena</option>
+        <option value="Komunikacija i ljubaznost" data-i18n="fb_o4">Komunikacija i ljubaznost</option>
+        <option value="Preuzimanje i dostava" data-i18n="fb_o5">Preuzimanje i dostava uređaja</option>
+        <option value="Nešto drugo" data-i18n="fb_o6">Nešto drugo</option>
+      </select>
+      <label for="fb-opis"><span data-i18n="fb_desc">Opišite šta se dogodilo</span> <em data-i18n="fb_opt">(nije obavezno)</em></label>
+      <textarea id="fb-opis" name="Opis" rows="4" placeholder="Napišite nam ukratko…" data-ph-en="Tell us briefly…"></textarea>
+      <label for="fb-foto"><span data-i18n="fb_photo">Dodajte fotografiju</span> <em data-i18n="fb_opt2">(nije obavezno)</em></label>
+      <label class="fb-up" for="fb-foto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16.5V19a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2.5M12 15V4M7.5 8.5 12 4l4.5 4.5"/></svg><span id="fb-up-t" data-i18n="fb_up">Kliknite da dodate fotografiju</span></label>
+      <input id="fb-foto" name="attachment" type="file" accept="image/*" class="fb-file">
+      <button class="fb-send" type="submit" data-i18n="fb_send">Podijeli svoje iskustvo</button>
+    </form>
+  </div>
 </dialog>
+<div class="fb-toast" id="fb-toast" role="status" hidden><b data-i18n="fb_ok1">Hvala vam!</b> <span data-i18n="fb_ok2">Vaša poruka je poslana. Javit ćemo vam se uskoro.</span></div>
 
 <footer class="foot">
   <div class="wrap">
@@ -953,7 +1033,7 @@ h2,h3,.why-item .big,.panel .vlabel,.phone strong{font-family:var(--f-body);font
         <a href="https://www.instagram.com/smart_fix_servis" target="_blank" rel="noopener" aria-label="SMARTFIX SERVIS na Instagramu" style="background:#E1306C"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg></a>
         <a href="https://www.tiktok.com/@smartfixservis" target="_blank" rel="noopener" aria-label="SMARTFIX SERVIS na TikToku" style="background:#000"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 2h-3.4v13.4a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.1a6.4 6.4 0 1 0 5.4 6.3V8.6a8 8 0 0 0 4.4 1.4V6.6c-2.4 0-4.4-2-4.4-4.6z"/></svg></a>
       </div>
-    <span>© 2026 SMARTFIX SERVIS · Mitra Šućura 82, Hotonj–Vogošća</span>
+    <span>© 2026 SMARTFIX SERVIS. <span data-i18n="f_rights">Sva prava zadržana.</span></span>
   </div>
 </footer>
 
@@ -1000,6 +1080,14 @@ h2,h3,.why-item .big,.panel .vlabel,.phone strong{font-family:var(--f-body);font
     f_title:"Send an inquiry", f_type:"Device type", f_model:"Exact device model", f_desc:"Fault description", f_name:"Name", f_phone:"Phone", f_send:"Send inquiry",
     ch1:"Phone", ch2:"Laptop", ch3:"Computer", ch4:"Scooter", ch5:"Console", ch6:"Tablet", ch7:"Other"
   };
+  Object.assign(EN, {
+    f_rights:"All rights reserved.", fb_eye:"Private message", fb_title:"Tell us what we can do better", fb_lead:"We're sorry. Tell us what didn't go right.",
+    fb_h:"We're sorry you're not satisfied.", fb_sub:"Your message comes straight to us and is not public. We'll get back to you and do our best to make it right.",
+    fb_name:"Your name", fb_phone:"Contact phone", fb_what:"What can we improve?", fb_o0:"Choose…", fb_o1:"Repair quality", fb_o2:"Repair time", fb_o3:"Price",
+    fb_o4:"Communication and courtesy", fb_o5:"Device pickup and delivery", fb_o6:"Something else", fb_desc:"Describe what happened", fb_opt:"(optional)", fb_opt2:"(optional)",
+    fb_photo:"Add a photo", fb_up:"Click to add a photo", fb_send:"Share your experience", fb_g:"Would you still like to leave a public review on Google?",
+    fb_ok1:"Thank you!", fb_ok2:"Your message has been sent. We'll get back to you soon."
+  });
   const SR = {};
   document.querySelectorAll('[data-i18n]').forEach(el => { if (!(el.dataset.i18n in SR)) SR[el.dataset.i18n] = el.innerHTML; });
   let lang = 'sr';
@@ -1017,6 +1105,7 @@ h2,h3,.why-item .big,.panel .vlabel,.phone strong{font-family:var(--f-body);font
     document.getElementById('tel').placeholder = l === 'en' ? 'Phone number' : 'Broj telefona';
     document.getElementById('model').placeholder = l === 'en' ? 'e.g. Samsung Galaxy A54' : 'npr. Samsung Galaxy A54';
     document.getElementById('opis').placeholder = l === 'en' ? 'What happened and how does the device behave?' : 'Šta se desilo i kako se uređaj ponaša?';
+    document.querySelectorAll('[data-ph-en]').forEach(el => { if (el.dataset.phSr == null) el.dataset.phSr = el.placeholder; el.placeholder = l === 'en' ? el.dataset.phEn : el.dataset.phSr; });
     document.getElementById('lang-sr').setAttribute('aria-pressed', l === 'sr');
     document.getElementById('lang-en').setAttribute('aria-pressed', l === 'en');
     updateReadout(current, true);
@@ -1116,26 +1205,42 @@ h2,h3,.why-item .big,.panel .vlabel,.phone strong{font-family:var(--f-body);font
   });
 
 
-  /* ---------------- star rating popup -> Google ---------------- */
-  const rate = document.getElementById('rate'), stars = [...document.querySelectorAll('#rate-stars a')], hint = document.getElementById('rate-hint');
+  /* ---------------- star rating popup: 4-5 -> Google, 1-3 -> private message ---------------- */
+  const rate = document.getElementById('rate'), stars = [...document.querySelectorAll('#rate-stars > *')], hint = document.getElementById('rate-hint');
+  const rMain = document.getElementById('rate-main'), rFb = document.getElementById('rate-fb');
   const GURL = 'https://g.page/r/CXd83AQJlZAyEAE/review';
   const paint = n => stars.forEach((b, i) => b.classList.toggle('on', i < n));
+  const showMain = () => { rFb.hidden = true; rMain.hidden = false; rate.classList.remove('fbmode'); };
   stars.forEach((b, i) => {
     b.addEventListener('mouseenter', () => paint(i + 1));
     b.addEventListener('focus', () => paint(i + 1));
     b.addEventListener('click', () => {
-      paint(i + 1);
-      hint.textContent = lang === 'en' ? 'Thank you! Opening Google, please choose ' + (i + 1) + (i ? ' stars' : ' star') + ' there and add a comment.' : 'Hvala! Otvaramo Google, tamo označite ' + (i + 1) + (i === 0 ? ' zvjezdicu' : i < 4 ? ' zvjezdice' : ' zvjezdica') + ' i napišite komentar.';
+      const n = i + 1; paint(n);
+      if (n <= 3) {
+        document.getElementById('fb-ocjena').value = n + '/5';
+        document.getElementById('fb-subject').value = 'Nezadovoljni klijent – ocjena ' + n + '/5 (smartfixservis.com)';
+        [...document.querySelectorAll('#fb-stars svg')].forEach((s, k) => s.classList.toggle('on', k < n));
+        rMain.hidden = true; rFb.hidden = false; rate.classList.add('fbmode'); rate.scrollTop = 0;
+        return;
+      }
+      hint.textContent = lang === 'en' ? 'Thank you! Opening Google, please choose ' + n + ' stars there and add a comment.' : 'Hvala! Otvaramo Google, tamo označite ' + n + (n < 5 ? ' zvjezdice' : ' zvjezdica') + ' i napišite komentar.';
       setTimeout(() => rate.close(), 2500);
     });
   });
   document.getElementById('rate-stars').addEventListener('mouseleave', () => paint(0));
   document.getElementById('rate-open').addEventListener('click', () => {
-    if (typeof rate.showModal !== 'function') { window.open(GURL, '_blank'); return; }
-    paint(0); hint.textContent = lang === 'en' ? 'Tap a star' : 'Dodirnite zvjezdicu'; rate.showModal();
+    showMain(); paint(0); hint.textContent = lang === 'en' ? 'Tap a star' : 'Dodirnite zvjezdicu';
+    if (typeof rate.showModal !== 'function') { rate.setAttribute('open', ''); return; }
+    rate.showModal();
   });
   document.getElementById('rate-x').addEventListener('click', () => rate.close());
   rate.addEventListener('click', e => { if (e.target === rate) { const r = rate.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) rate.close(); } });
+  document.getElementById('fb-foto').addEventListener('change', e => { const f = e.target.files[0]; document.getElementById('fb-up-t').textContent = f ? f.name : (lang === 'en' ? 'Click to add a photo' : 'Kliknite da dodate fotografiju'); });
+  document.getElementById('fb-form').addEventListener('submit', () => { const t = document.getElementById('fb-tel'); if (t.value && !/^\s*\+/.test(t.value)) t.value = '+387 ' + t.value.replace(/^\s*0/, ''); });
+  if (/[?&]hvala=1/.test(location.search)) {
+    const t = document.getElementById('fb-toast'); t.hidden = false; setTimeout(() => t.hidden = true, 7000);
+    try { history.replaceState(null, '', location.pathname + location.hash); } catch(e) {}
+  }
   /* ---------------- gallery ---------------- */
   const panels = [...document.querySelectorAll('.panel')];
   panels.forEach(p => {
